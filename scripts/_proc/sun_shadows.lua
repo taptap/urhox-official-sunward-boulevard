@@ -7,6 +7,29 @@ local captures = {[87]=true,[177]=true,[316]=true,[392]=true,[416]=true,[625]=tr
 for i=518,525 do captures[i]=true end
 for i=985,989 do captures[i]=true end
 
+-- Retain references during measurement. Hash only after the last frame, so a
+-- camera crossing a cell boundary does not pay for hashing in its frame time.
+local masks, poses = {}, {}
+local function checksum(value, seed)
+    local h=seed or 0
+    for i=1,#value do h=(h*65599+value:byte(i))%2147483647 end
+    return h
+end
+
+local function printRows()
+    local cells=require("LuaScripts.StreetCells")
+    -- The same bit string can address different objects if the ID order changes.
+    local scene=checksum(table.concat(cells.ids,","),cells.checksum)
+    local hashes={}
+    for i,line in ipairs(rows) do
+        local mask=masks[i]
+        if not hashes[mask] then hashes[mask]=checksum(mask,scene) end
+        local p=poses[i]
+        local key=string.format("%.12g,%.12g,%.12g,%.12g,%.12g,%.12g",p[1],p[2],p[3],p[4],p[5],p[6])
+        print(string.format("%s,%010d,%010d END",line,hashes[mask],checksum(key)))
+    end
+end
+
 local function pose()
     local item=plan[current]
     if item.track=="walk" then
@@ -24,7 +47,7 @@ local function advance()
     if plan[current] then
         pose()
     else
-        for _,line in ipairs(rows) do print(line) end
+        printRows()
         print("SUNCSM PASS "..mode.." frames="..#rows.." photos="..count)
         engine:Exit()
     end
@@ -57,6 +80,8 @@ local function frame()
             renderer:GetNumBatches(),renderer:GetNumPrimitives(),renderer:GetTemporalShadowMemoryUse(),
             renderer:GetNumTemporalShadowAtlases(),ts.x,ts.y,ts.z,ts.w,sc.x,sc.y,sc.z,sc.w,
             hr.x,hr.y,hr.z,hr.w,stage.visibility.row and 1 or 0)
+        masks[#rows]=stage.visibility.row or ""
+        poses[#rows]=stage.key(item.track,item.track=="walk" and tick or item.index)
     end
     previous=now
     tick=tick+1
@@ -74,7 +99,12 @@ local function start()
         local key=arg:match("^%-sunmode=(%a+)$")
         if key then mode=key end
         local tag=arg:match("^%-sunstills=([%w_%-]+)$")
-        if tag then folder=fileSystem:GetCurrentDir():gsub("\\","/")..".cache/sun-csm/"..tag.."/" end
+        if tag then
+            local path=fileSystem:GetCurrentDir():gsub("\\","/")..".cache/sun-csm/"..tag
+            assert(fileSystem:DirExists(path) or fileSystem:CreateDir(path,true),"cannot create "..path)
+            assert(fileSystem:DirExists(path),"missing screenshot directory "..path)
+            folder=path.."/"
+        end
     end
     assert(mode=="plain" or mode=="temporal" or mode=="combo","unknown lighting variant")
     stage=require("LuaScripts.Stage").open()

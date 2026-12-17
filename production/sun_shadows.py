@@ -13,7 +13,8 @@ from pathlib import Path
 import re
 from statistics import mean
 
-HEADER = 'mode,track,view,pass,frame,wall_ms,main_ms,batches,primitives,atlas_bytes,atlases,scheduled,reused,hard,queries,bands,copies,source_batches,live_batches,invalid,coverage,distance,light,cell'
+LEGACY_HEADER = 'mode,track,view,pass,frame,wall_ms,main_ms,batches,primitives,atlas_bytes,atlases,scheduled,reused,hard,queries,bands,copies,source_batches,live_batches,invalid,coverage,distance,light,cell'
+HEADER = LEGACY_HEADER + ',visibility_hash,pose_hash'
 MODES = ('plain', 'temporal', 'combo')
 SEQUENCE = MODES + MODES[::-1]
 
@@ -24,7 +25,7 @@ def parse_log(path, mode):
         if not log.is_file():
             continue
         for line in log.read_text('utf8', errors='replace').splitlines():
-            match = re.search(r'SUNCSM DATA ([a-z]+,(?:views|walk),[-.0-9,]+)', line)
+            match = re.search(r'SUNCSM DATA ([a-z]+,(?:views|walk),[-.0-9,]+,\d{10},\d{10}) END', line)
             if not match:
                 continue
             row = match[1].split(',')
@@ -36,9 +37,13 @@ def parse_log(path, mode):
     return HEADER+'\n'+'\n'.join(lines.values())+'\n'
 
 
-def validate(text):
+def validate(text, *, allow_legacy=False):
     rows = list(csv.DictReader(io.StringIO(text)))
-    if not rows or list(rows[0]) != HEADER.split(','):
+    fields = list(rows[0]) if rows else []
+    if fields == LEGACY_HEADER.split(',') and not allow_legacy:
+        raise ValueError('Legacy CSV cannot verify visibility masks or camera poses. '
+                         'Use --allow-legacy-csv only for trusted, matching archived runs.')
+    if fields != HEADER.split(',') and fields != LEGACY_HEADER.split(','):
         raise ValueError('Missing or mismatched benchmark header')
     mode = rows[0]['mode']
     expected = [('views', v, 1, f) for v in range(7) for f in range(50, 200)]
@@ -48,7 +53,9 @@ def validate(text):
     for row, ident in zip(rows, expected):
         if row['mode'] != mode or (row['track'], int(row['view']), int(row['pass']), int(row['frame'])) != ident:
             raise ValueError(f'Missing or unpaired frame {ident}')
-        for key in list(row)[2:]:
+        if None in row or any(not value for value in row.values()):
+            raise ValueError(f'Incomplete or extra fields at {ident}')
+        for key in fields[2:]:
             row[key] = float(row[key]) if key == 'main_ms' else int(row[key])
         if row['wall_ms'] < 0 or row['primitives'] <= 0:
             raise ValueError(f'Invalid time or blank frame at {ident}')
@@ -93,17 +100,21 @@ def metrics(rows):
     return {k: stats(data) for k, data in sections.items()}
 
 
-def compare(inputs):
+def compare(inputs, *, allow_legacy=False):
     grouped = defaultdict(list)
     individual = []
+    reference = None
     for name, text in inputs:
-        mode, rows = validate(text)
+        mode, rows = validate(text, allow_legacy=allow_legacy)
+        path = [(row['cell'], row.get('visibility_hash'), row.get('pose_hash')) for row in rows]
+        if reference is None:
+            reference = path
+        elif path != reference:
+            raise ValueError(f'{name}: mismatched visibility masks, scene or camera path')
         grouped[mode].extend(rows)
         individual.append(dict(name=name, mode=mode, metrics=metrics(rows)))
     if set(grouped) != set(MODES) or len({len(row) for row in grouped.values()}) != 1:
         raise ValueError('Supply an equal number of captures from each of the three modes')
-    if any([r['cell'] for r in grouped[mode]] != [r['cell'] for r in grouped['plain']] for mode in MODES[1:]):
-        raise ValueError('Different street visibility paths')
     pooled = {m: metrics(grouped[m]) for m in MODES}
     for k in pooled['plain']:
         static = pooled['combo'][k]
@@ -122,8 +133,12 @@ def compare(inputs):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--csv', type=Path, nargs='+', help='use previously recorded frame CSVs')
+    parser.add_argument('--allow-legacy-csv', action='store_true',
+                        help='allow trusted pre-checksum CSVs, with only the cell flag to compare')
     parser.add_argument('--output', type=Path, help='optional destination for the complete JSON report')
     args = parser.parse_args()
+    if args.allow_legacy_csv and not args.csv:
+        parser.error('--allow-legacy-csv requires --csv')
     if args.csv:
         inputs = [(p.name, p.read_text('ascii')) for p in args.csv]
     else:
@@ -137,7 +152,9 @@ if __name__ == '__main__':
             target = path.with_suffix('.csv')
             target.write_text(text, encoding='ascii', newline='\n')
             inputs.append((target.name, text))
-    result = compare(inputs)
+    if args.allow_legacy_csv:
+        print('Legacy CSV support enabled. Older captures only record the visibility flag.')
+    result = compare(inputs, allow_legacy=args.allow_legacy_csv)
     if args.output:
         args.output.write_text(json.dumps(result, indent=2)+'\n', encoding='utf8')
     for mode in MODES:
