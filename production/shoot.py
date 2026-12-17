@@ -27,7 +27,8 @@ def shoot(track,batch,until=None):
     tag=cache/batch/'capture-inputs.json'
     capture=[base/p for p in ['production/negative.py','production/render.py','production/takes.json',
         'scripts/LuaScripts/Stage.lua','scripts/LuaScripts/Lenses.lua','scripts/_proc/record.lua',
-        'scripts/LuaScripts/Reflection.lua','scripts/LuaScripts/LocalBindings.lua','.project/engine.json']]
+        'scripts/LuaScripts/Visibility.lua','scripts/LuaScripts/StreetCells.lua',
+        'scripts/LuaScripts/LocalBindings.lua','.project/engine.json']]
     capture.extend(p for p in assets.rglob('*') if p.is_file() and p.suffix!='.meta')
     digest=hashlib.sha256()
     for p in sorted(capture):

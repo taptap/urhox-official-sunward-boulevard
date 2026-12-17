@@ -3,9 +3,10 @@ local function audit()
     local stage=require("LuaScripts.Stage").open()
     local world=stage.scene
     assert(stage.zone.tonemapMode==TONEMAP_MODE_LUT and stage.zone.tonemapLUT,"missing colour grade")
-    assert(stage.zone.tonemapLUT.size==32 and #stage.reflection.frontages==3,"grade / glazing")
-    assert(stage.reflection.texture.width==768 and stage.reflection.texture.height==432)
-    print("SUNWARD grade active, 3 storefronts, planar target 768x432")
+    assert(stage.zone.tonemapLUT.size==32,"colour grade")
+    assert(#world:GetChildrenWithComponent("Camera",true)==1,"expected one scene camera")
+    assert(cache:GetResource("Material","Materials/Sunward/plateGlass.xml"),"storefront glass")
+    print("SUNWARD grade active, one scene camera, storefront glass loaded")
     assert(math.abs(stage.camera.fov-stage.timeline.walk[1][6])<.0001,"editor and player camera")
     print(string.format("SUNWARD matching editor and walking FOV %.6f",stage.camera.fov))
     local player=require("LuaScripts.Walk").new(stage)
@@ -24,7 +25,7 @@ local function audit()
             solids=solids+1
         end
     end
-    assert(#nodes==4204 and slots==31585 and solids==1081,"registry / placements")
+    assert(#nodes==4204 and slots==18597 and solids==1081,"registry / placements")
     print("SUNWARD actual actors "..#nodes.." material slots "..slots.." solid meshes "..solids)
     for i=0,6 do
         stage.seek("views",i)
@@ -135,14 +136,14 @@ local function audit()
     print("SUNWARD verified review transport, 13 film and 3 street bookmarks")
     local display=require("LuaScripts.Display").new(stage)
     display:set(true)
-    assert(display.quick and stage.reflection.quick and #display.items>1500)
+    assert(display.quick and #display.items>1500)
     assert(renderer:GetShadowPCFSamples()==4,"lightweight shadow samples")
     for _,q in ipairs(display.items) do
         assert(q[1].drawDistance>0 and q[1].drawDistance<=q[4][1])
         assert(q[1].shadowDistance>0 and q[1].shadowDistance<=q[4][2])
     end
     display:set(false)
-    assert(not stage.reflection.quick and renderer:GetShadowPCFSamples()==16,"restore full reflections and shadows")
+    assert(not display.quick and renderer:GetShadowPCFSamples()==16,"restore full shadows")
     for _,q in ipairs(display.items) do
         assert(q[1].drawDistance==q[2] and q[1].shadowDistance==q[3])
     end

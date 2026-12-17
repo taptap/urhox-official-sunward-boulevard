@@ -65,7 +65,6 @@ local function setup()
             end
         end
         assert(hidden==14,"check parked vehicle indices")
-        stage.reflection.quick=true
     end
     renderer:SetNumViewports(0)
     target=Texture2D()

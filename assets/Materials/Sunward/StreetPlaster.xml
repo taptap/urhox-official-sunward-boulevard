@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_StreetPlaster.shader" />
+  <surfacetexture name="diffuse_tex" texture="Textures/Sunward/stucco_D.png" type="Texture2D" />
+  <surfacetexture name="relief_tex" texture="Textures/Sunward/stucco_N.png" type="Texture2D" />
+  <surfacetexture name="mask_tex" texture="Textures/Sunward/stucco_M.png" type="Texture2D" />
+  <parameter name="tiling" value="0.31" />
+  <parameter name="sw_almond" value="0.930933472 0.771856339 0.526723431 0.9" />
+  <parameter name="sw_chalk" value="1.13101097 1.06179119 0.899778584 0.9" />
+  <parameter name="sw_chalkblue" value="0.663801545 0.899778584 0.973438915 0.9" />
+  <parameter name="sw_coolgrey" value="0.646711026 0.681152665 0.646711026 0.9" />
+  <parameter name="sw_cream" value="1.10765423 0.910094835 0.565127612 0.9" />
+  <parameter name="sw_fascia" value="1.2771666 1.19065101 1.0392829 0.9" />
+  <parameter name="sw_ivory" value="1.22729581 1.11929706 0.952047821 0.9" />
+  <parameter name="sw_linen" value="1.21500886 1.0845813 0.771856339 0.9" />
+  <parameter name="sw_ochre" value="0.689926302 0.284675268 0.137533225 0.9" />
+  <parameter name="sw_peach" value="1.0845813 0.596991731 0.401308163 0.9" />
+  <parameter name="sw_plinth" value="0.557320513 0.434159636 0.289958118 0.9" />
+  <parameter name="sw_salmon" value="1.06179119 0.580932235 0.519231248 0.9" />
+  <parameter name="sw_seafoam" value="0.572998137 0.781291898 0.698765509 0.9" />
+  <parameter name="sw_steelblue" value="0.137533225 0.212122457 0.284675268 0.9" />
+  <parameter name="sw_stonegray" value="0.504434344 0.489886385 0.42083805 0.9" />
+  <parameter name="sw_whitewash" value="1.2771666 1.25208637 1.16658041 0.9" />
+</material>

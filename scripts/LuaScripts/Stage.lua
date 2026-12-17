@@ -45,9 +45,14 @@ function S.open()
     local view=Viewport(scene,S.camera)
     renderer:SetViewport(0,view)
     S.viewport=view
-    require("LuaScripts.Reflection").attach(S)
+    local models=scene:GetChildrenWithComponent("StaticModel",true)
+    S.visibility=require("LuaScripts.Visibility").new(S,models)
+    if S.visibility then
+        _G.SunwardVisibility=function() S.visibility:update() end
+        SubscribeToEvent("PostUpdate","SunwardVisibility")
+    end
     print("SUNWARD grade "..tostring(S.zone.tonemapMode).." "..(S.zone.tonemapLUT and S.zone.tonemapLUT.name or "no LUT"))
-    print("SUNWARD loaded: "..graphics.width.."x"..graphics.height.." deferred="..tostring(graphics:GetDeferredSupport()).." models="..#scene:GetChildrenWithComponent("StaticModel",true))
+    print("SUNWARD loaded: "..graphics.width.."x"..graphics.height.." deferred="..tostring(graphics:GetDeferredSupport()).." models="..#models)
     return S
 end
 

@@ -41,7 +41,6 @@ function D:set(quick)
     renderer:SetVolumetricFogQuality(quick and VOLUMETRIC_FOG_QUALITY_HIGH or VOLUMETRIC_FOG_QUALITY_ULTRA)
     self.stage.zone:SetSSRQuality(quick and 1 or self.originalSSR)
     self.stage.zone:SetSSGIQuality(quick and 1 or self.originalGI)
-    self.stage.reflection.quick=quick
     self.quick=quick
     print("SUNWARD display "..(quick and "street" or "full").." adjusted "..#self.items)
 end

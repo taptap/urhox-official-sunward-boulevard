@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_StreetPowder.shader" />
+  <surfacetexture name="diffuse_tex" texture="Textures/Sunward/powder_D.png" type="Texture2D" />
+  <surfacetexture name="relief_tex" texture="Textures/Sunward/powder_N.png" type="Texture2D" />
+  <surfacetexture name="mask_tex" texture="Textures/Sunward/blade_M.png" type="Texture2D" />
+  <parameter name="tiling" value="1.34" />
+  <parameter name="sw_aluminum" value="0.810000782 0.790794402 0.67244446 0.5148" />
+  <parameter name="sw_blackSteel" value="0.0235434651 0.0287563858 0.0273960225 0.5733" />
+  <parameter name="sw_blind" value="0.289958118 0.249269628 0.190662188 0.5967" />
+  <parameter name="sw_distant" value="0.274279122 0.357827706 0.427468572 0.4914" />
+  <parameter name="sw_iron" value="0.0500629133 0.0601298042 0.0622731257 0.6201" />
+  <parameter name="sw_signBlue" value="0.0247898785 0.0914894388 0.216575364 0.5265" />
+  <parameter name="sw_steel" value="0.284675268 0.300694241 0.300694241 0.5382" />
+</material>
