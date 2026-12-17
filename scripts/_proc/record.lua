@@ -103,6 +103,28 @@ local function setup()
     file:Close()
     assert(#job>0)
     world=require("LuaScripts.Stage").open()
+    -- Optional local vehicle reel. Its keys are isolated to this recording
+    -- process. Play, F7, the main movie and the walking camera stay untouched.
+    if batch:match("^coachwork%-") then
+        local keyfile=File(path.."camera.keys",FILE_READ)
+        assert(keyfile:IsOpen(),"missing vehicle camera keys")
+        local take=world.timeline
+        take.film={}
+        take.cuts={}
+        while not keyfile.eof do
+            local row={}
+            for key in keyfile:ReadLine():gmatch("%S+") do
+                row[#row+1]=assert(tonumber(key))
+            end
+            if #row>0 then
+                assert(#row==10 and row[7]>0 and row[9]>0 and row[10]>0)
+                take.cuts[row[8]]={lens=row[9],fstop=row[10]}
+                take.film[#take.film+1]=row
+            end
+        end
+        keyfile:Close()
+        assert(#take.film>0)
+    end
     solarCentre=world.sun.node.rotation
     renderer:SetNumViewports(0)
     rtt=Texture2D()

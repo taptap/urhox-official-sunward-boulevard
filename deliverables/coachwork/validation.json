@@ -1,0 +1,111 @@
+{
+  "project": "urhox-official-sunward-boulevard",
+  "source_commit": "0be919f233196df2d741852989723110aad7cebc",
+  "scene_sha256": "05bfcf9b22943fc23bd1fbfa80b9b8f3c51ca159e78ae4029ac3fae871925d3b",
+  "editor_runtime": "0.9.0-beta.79_20261210.125401.2bc62e583d77",
+  "runtime_sha256": "9fafb600aac87ce6fe6f3836052ca2488a55a78e441f47eb6884d8cb9bc323db",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "date": "2026-12-17",
+  "renderer": "D3D11 / deferred",
+  "fleet_size": 7,
+  "model_visibility_lods": {
+    "sf90": [
+      510911,
+      123476,
+      26849
+    ],
+    "porsche918": [
+      339123,
+      124789,
+      21916
+    ],
+    "g63": [
+      356299,
+      89403,
+      23590
+    ],
+    "ferrari": [
+      342114,
+      147426,
+      33657
+    ]
+  },
+  "contact_test": "4 x 4 wheel minima in -0.003..-0.001 m from local ground, +0.001 m scene Y",
+  "test_messages": [
+    "grade active, 3 storefronts, planar target 768x432",
+    "matching editor and walking FOV 63.452999",
+    "actual actors 4204 material slots 31585 solid meshes 1081",
+    "checked 7 views 1043 camera keys 1019 walk keys",
+    "collisions 75/75",
+    "motion walk=2.8246 sprint=6.4146 crouch=1.0101 eye=1.7000 jump=0.7006 landing=-0.0000",
+    "sidewalk Vector3(48, 0.155000001, 10.2721786)",
+    "hero stop Vector3(-29.9031773, -1.49011612e-08, 106.739502)",
+    "verified review transport, 13 film and 3 street bookmarks",
+    "checked street detail and exact distance restoration",
+    "AUDIT PASS"
+  ],
+  "offscreen_exposures": 2976,
+  "shots": 10,
+  "clip": {
+    "name": "Sunward_Cars.mp4",
+    "stream": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "color_range": "tv",
+      "color_space": "bt709",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "start_time": "0.000000",
+      "duration": "20.666667",
+      "bit_rate": "23465867",
+      "nb_frames": "496"
+    },
+    "bytes": 60627748,
+    "sha256": "5a81c4637b23a6b736b9f2eaf1f2010e63068cf2a9180375382a08d6a75ccb6c",
+    "decoded_frames": 496,
+    "mean_RGB_span": [
+      43.248,
+      97.966
+    ],
+    "minimum_frame_stddev": 27.081,
+    "master_vs_decode_RGB_MAE_320px": {
+      "30": 2.4324,
+      "84": 2.4228,
+      "136": 2.5786,
+      "185": 2.2946,
+      "228": 2.1316,
+      "277": 2.6606,
+      "322": 2.39,
+      "360": 2.4976,
+      "402": 2.626,
+      "460": 2.8675
+    },
+    "pixel_identical_neighbours": [],
+    "expected_first_frames": [
+      60,
+      108,
+      164,
+      206,
+      250,
+      304,
+      340,
+      380,
+      424
+    ],
+    "visible_cuts": [
+      60,
+      108,
+      164,
+      206,
+      250,
+      304,
+      340,
+      380,
+      424
+    ]
+  },
+  "clip_path": "../editions/coachwork/Sunward_Cars.mp4"
+}

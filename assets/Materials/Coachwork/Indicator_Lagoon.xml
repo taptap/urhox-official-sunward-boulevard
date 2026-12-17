@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_AutoGlazing.shader" />
+  <surfacetexture name="bay_map" texture="Textures/Coachwork/Bay1461.png" type="Texture2D" />
+  <parameter name="bay" value="-46.080002 1.05 114.918 1" />
+  <parameter name="tint" value="0.6653873 0.13843162 0.006048833 0.49" />
+  <parameter name="optics" value="0.087 0.76 0.117 0" />
+</material>

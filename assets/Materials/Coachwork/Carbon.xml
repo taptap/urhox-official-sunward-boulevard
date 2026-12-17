@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_AutoTrim.shader" />
+  <surfacetexture name="pattern_map" texture="Textures/Coachwork/Twill.png" type="Texture2D" />
+  <parameter name="stock" value="0.022173885 0.024157632 0.02518686 0.3" />
+  <parameter name="surface" value="0.44 0 0.9 0.17" />
+</material>

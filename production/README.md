@@ -17,6 +17,10 @@ python -B production/runtime.py preview --size 1920 1080 --frames 108
 
 [sea_light.py](sea_light.py) 负责产生 32³ 调色表并写入场景灯光参数。安装 NumPy 后运行 `python -B production/sea_light.py` 可重新生成。工具会检查 [lighting.json](lighting.json) 或本机最近一次生成时记录的哈希，发现后续手工修改时停止，避免覆盖编辑器中的调整。
 
+## 街车与环境采集
+
+[车辆制作说明](coachwork.md)列出七处车位、四种车型和本地复拍方式。[车辆清单](coachwork.json)记录原位编号、朝向和三档网格。车身和玻璃按场景内的静态资源加载。七张环境图来自实景六面采集，正常游戏不重复拍摄。车身与座舱采用近景几何，碰撞使用各自的低细节网格。
+
 ## 重新录制
 
 运行和静态检查仅使用 Python 标准库。录制需 NumPy、Pillow、FFmpeg 和 ffprobe，可选 Numba 加速图像累积。准备约 35 GiB 的帧序列空间，另为 Runtime 和输出视频预留空间。

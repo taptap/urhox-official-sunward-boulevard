@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_AutoTrim.shader" />
+  <surfacetexture name="pattern_map" texture="Textures/Coachwork/porsche918_Emblem.png" type="Texture2D" />
+  <parameter name="stock" value="0.94730654 0.80695226 0.61720656 0.24" />
+  <parameter name="surface" value="0.43 0 1 0.17" />
+</material>

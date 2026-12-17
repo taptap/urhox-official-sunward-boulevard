@@ -24,7 +24,7 @@ local function audit()
             solids=solids+1
         end
     end
-    assert(#nodes==4197 and slots==31553 and solids==1081,"registry / placements")
+    assert(#nodes==4204 and slots==31585 and solids==1081,"registry / placements")
     print("SUNWARD actual actors "..#nodes.." material slots "..slots.." solid meshes "..solids)
     for i=0,6 do
         stage.seek("views",i)

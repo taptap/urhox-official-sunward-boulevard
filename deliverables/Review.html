@@ -36,31 +36,66 @@ footer{color:var(--dim);font-size:12px;border-top:1px solid var(--rule);padding:
 .steps{display:flex;align-items:center;gap:11px}.steps #number{font:13px Consolas,monospace;color:var(--dim)}#prev,#next{display:grid;place-items:center;border-radius:50%;border:1px solid var(--rule);width:33px;height:33px;font-size:18px}#open{margin-left:10px}#prev:hover,#next:hover{color:var(--gold);border-color:var(--gold)}
 @media(max-width:800px){header{gap:18px;justify-content:center}nav{width:100%}nav a{padding:6px 3px;flex:1;white-space:nowrap;text-align:center;font-size:13px}h1 span{margin-left:9px;font-size:13px}.caption{gap:8px}.caption strong{font-size:17px}#rail{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:530px){h1{font-size:23px}h1 span{font-size:12px}nav a{font-size:12px}.caption{align-items:start;flex-direction:column}.steps{width:100%}#open{margin-left:auto}#rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 9px}.stamp{font-size:11px;letter-spacing:0;gap:6px}.caption a{font-size:12px}}
+#motion{font:500 14px/1.5 "Microsoft YaHei UI",sans-serif;padding:6px 15px;color:var(--mint);border:1px solid var(--rule);border-radius:18px;background:transparent;cursor:pointer}
+#motion:hover,#motion:focus-visible{color:var(--paper);border-color:var(--mint)}
+#movie{display:block;width:100%;aspect-ratio:16/9;background:#080d0e}
+[hidden],#movie[hidden]{display:none}
+@media(max-width:530px){.stamp{flex-wrap:wrap}.stamp button{order:3;width:100%}.caption{margin-top:10px}nav{border-radius:17px}}
 </style>
 </head>
 <body>
 <header><h1>Sunward Boulevard<span>向阳大道</span></h1>
-<nav aria-label="浏览内容"><a href="#stills">4K 剧照</a><a href="#walk">街区漫游</a><a href="#views">实机机位</a></nav></header>
+<nav aria-label="浏览内容"><a href="#stills">4K 剧照</a><a href="#cars">车辆特写</a><a href="#walk">街区漫游</a><a href="#views">实机机位</a></nav></header>
 <main>
 <section class="screen" aria-label="画面">
-<div class="stamp"><b>URHOX / SUNWARD</b><span id="format"></span></div>
-<a class="hero" id="large" href="stills/10_Solano.jpg" target="_blank" rel="noopener"><img id="image" src="stills/10_Solano.jpg" alt="午后的双门车"></a>
-<div class="caption"><strong id="caption" aria-live="polite">午后的双门车</strong><div class="steps"><a id="prev" aria-label="上一张" href="#stills/8">←</a><span id="number">10 / 13</span><a id="next" aria-label="下一张" href="#stills/10">→</a><a id="open" href="stills/10_Solano.jpg" target="_blank" rel="noopener">查看原图 ↗</a></div></div>
+<div class="stamp"><b>URHOX / SUNWARD</b><span id="format"></span><button type="button" id="motion" aria-controls="movie" hidden>▶ 播放车辆短片</button></div>
+<video id="movie" controls playsinline muted preload="none" aria-label="向阳大道车辆短片" hidden></video>
+<a class="hero" id="large" href="stills/10_Solano.jpg" target="_blank" rel="noopener"><img id="image" src="stills/10_Solano.jpg" alt="披萨店前的 SF90"></a>
+<div class="caption"><strong id="caption" aria-live="polite">披萨店前的 SF90</strong><div class="steps"><a id="prev" aria-label="上一张" href="#stills/8">←</a><span id="number">10 / 13</span><a id="next" aria-label="下一张" href="#stills/10">→</a><a id="open" href="stills/10_Solano.jpg" target="_blank" rel="noopener">查看原图 ↗</a></div></div>
 </section>
 <div id="rail" aria-label="画面索引"></div>
 </main>
 <footer><span>用左右方向键切换画面。点击大图查看原始尺寸。</span><a href="../README.md">项目说明 ↗</a></footer>
 <script>
 'use strict';
-const tracks={"stills":{"format":"4K UHD · 13 张剧照","items":[{"path":"stills/01_Diner.jpg","title":"餐厅街口","mark":"01"},{"path":"stills/02_Terrace.jpg","title":"红伞露台","mark":"02"},{"path":"stills/03_Coffee_and_Pie.jpg","title":"咖啡与甜点","mark":"03"},{"path":"stills/04_House_Blend.jpg","title":"杯沿的热气","mark":"04"},{"path":"stills/05_Breakfast.jpg","title":"蓝莓松饼","mark":"05"},{"path":"stills/06_Crossing.jpg","title":"穿过十字街","mark":"06"},{"path":"stills/07_Citrus.jpg","title":"鲜果摊","mark":"07"},{"path":"stills/08_Jollies.jpg","title":"披萨店的炉火","mark":"08"},{"path":"stills/09_Rococo.jpg","title":"红宝石橱窗","mark":"09"},{"path":"stills/10_Solano.jpg","title":"午后的双门车","mark":"10"},{"path":"stills/11_Headlights.jpg","title":"车灯与格栅","mark":"11"},{"path":"stills/12_Thompson.jpg","title":"金色街角","mark":"12"},{"path":"stills/13_Palms.jpg","title":"棕榈大道","mark":"13"}]},"walk":{"format":"1080p · 3 张漫游留帧","items":[{"path":"stills/Walk_Start.jpg","title":"餐厅街出发","mark":"01"},{"path":"stills/Walk_Avenue.jpg","title":"棕榈林荫大道","mark":"02"},{"path":"stills/Walk_Finish.jpg","title":"钟楼与商店","mark":"03"}]},"views":{"format":"1080p · 7 个实机机位","items":[{"path":"shots/00_Aerial_Overview.png","title":"街区鸟瞰","mark":"00"},{"path":"shots/01_Diner_Highrise_Approach.png","title":"餐厅与高楼","mark":"01"},{"path":"shots/02_Corner_Turn_Palms.png","title":"棕榈路口","mark":"02"},{"path":"shots/03_Palm_Avenue_Lookback.png","title":"林荫道回望","mark":"03"},{"path":"shots/04_Median_Crosswalk.png","title":"中央绿带","mark":"04"},{"path":"shots/05_Thompson_ArtDeco_Corner.png","title":"金色街角","mark":"05"},{"path":"shots/06_Jollies_Storefront_Closeup.png","title":"披萨店与珠宝店","mark":"06"}]}};
+const tracks={"stills":{"format":"4K UHD · 13 张剧照","items":[{"path":"stills/01_Diner.jpg","title":"餐厅街口","mark":"01"},{"path":"stills/02_Terrace.jpg","title":"红伞露台","mark":"02"},{"path":"stills/03_Coffee_and_Pie.jpg","title":"咖啡与甜点","mark":"03"},{"path":"stills/04_House_Blend.jpg","title":"杯沿的热气","mark":"04"},{"path":"stills/05_Breakfast.jpg","title":"蓝莓松饼","mark":"05"},{"path":"stills/06_Crossing.jpg","title":"穿过十字街","mark":"06"},{"path":"stills/07_Citrus.jpg","title":"鲜果摊","mark":"07"},{"path":"stills/08_Jollies.jpg","title":"披萨店的炉火","mark":"08"},{"path":"stills/09_Rococo.jpg","title":"红宝石橱窗","mark":"09"},{"path":"stills/10_Solano.jpg","title":"披萨店前的 SF90","mark":"10"},{"path":"stills/11_Headlights.jpg","title":"日行灯与透镜","mark":"11"},{"path":"stills/12_Thompson.jpg","title":"金色街角","mark":"12"},{"path":"stills/13_Palms.jpg","title":"棕榈大道","mark":"13"}]},"walk":{"format":"1080p · 3 张漫游留帧","items":[{"path":"stills/Walk_Start.jpg","title":"餐厅街出发","mark":"01"},{"path":"stills/Walk_Avenue.jpg","title":"棕榈林荫大道","mark":"02"},{"path":"stills/Walk_Finish.jpg","title":"钟楼与商店","mark":"03"}]},"views":{"format":"1080p · 7 个实机机位","items":[{"path":"shots/00_Aerial_Overview.png","title":"街区鸟瞰","mark":"00"},{"path":"shots/01_Diner_Highrise_Approach.png","title":"餐厅与高楼","mark":"01"},{"path":"shots/02_Corner_Turn_Palms.png","title":"棕榈路口","mark":"02"},{"path":"shots/03_Palm_Avenue_Lookback.png","title":"林荫道回望","mark":"03"},{"path":"shots/04_Median_Crosswalk.png","title":"中央绿带","mark":"04"},{"path":"shots/05_Thompson_ArtDeco_Corner.png","title":"金色街角","mark":"05"},{"path":"shots/06_Jollies_Storefront_Closeup.png","title":"披萨店与珠宝店","mark":"06"}]},"cars":{"format":"四款车型 · 七个车位 · 10 张近景","items":[{"path":"coachwork/Rosso.jpg","thumb":"coachwork/thumbs/Rosso.jpg","title":"SF90 · 深红清漆","mark":"01"},{"path":"coachwork/Daylight.jpg","thumb":"coachwork/thumbs/Daylight.jpg","title":"SF90 · 日行灯与透镜","mark":"02"},{"path":"coachwork/Fender.jpg","thumb":"coachwork/thumbs/Fender.jpg","title":"SF90 · 轮毂与制动","mark":"03"},{"path":"coachwork/Tail.jpg","thumb":"coachwork/thumbs/Tail.jpg","title":"SF90 · 后翼与尾灯","mark":"04"},{"path":"coachwork/Spyder.jpg","thumb":"coachwork/thumbs/Spyder.jpg","title":"918 · 铂银","mark":"05"},{"path":"coachwork/Cobalt.jpg","thumb":"coachwork/thumbs/Cobalt.jpg","title":"918 · 钴蓝","mark":"06"},{"path":"coachwork/Midnight.jpg","thumb":"coachwork/thumbs/Midnight.jpg","title":"G63 · 墨蓝","mark":"07"},{"path":"coachwork/Lagoon.jpg","thumb":"coachwork/thumbs/Lagoon.jpg","title":"G63 · 深青绿","mark":"08"},{"path":"coachwork/Riviera.jpg","thumb":"coachwork/thumbs/Riviera.jpg","title":"敞篷 Ferrari · 珊瑚橙","mark":"09"},{"path":"coachwork/Cream.jpg","thumb":"coachwork/thumbs/Cream.jpg","title":"敞篷 Ferrari · 象牙白","mark":"10"}]}};
 const byId=id=>document.getElementById(id);
 const rail=byId('rail');
-let current='';
+const movie=byId('movie'), motion=byId('motion');
+let current='', movieReady=false;
+function photo(){
+ movie.pause();
+ movie.hidden=true;
+ byId('large').hidden=false;
+ motion.textContent='▶ 播放车辆短片';
+}
+movie.addEventListener('loadedmetadata',()=>{
+ movieReady=true;
+ motion.hidden=current!=='cars';
+});
+movie.addEventListener('error',()=>{
+ movieReady=false;
+ motion.hidden=true;
+ photo();
+});
+motion.addEventListener('click',()=>{
+ if(!movie.hidden){photo();return}
+ byId('large').hidden=true;
+ movie.hidden=false;
+ motion.textContent='返回剧照';
+ movie.play().catch(()=>{ /* Controls remain available for local playback. */ });
+});
 function route() {
  let [key,value]=location.hash.slice(1).split('/');
  if(!Object.hasOwn(tracks,key))key='stills';
  const track=tracks[key],count=track.items.length;
  const index=/^[0-9]+$/.test(value)?Math.min(count-1,Number(value)):key==='stills'?9:0;
+ photo();
+ motion.hidden=key!=='cars'||!movieReady;
+ if(key==='cars'&&!movie.hasAttribute('src')){
+  movie.preload='metadata';
+  movie.src='editions/coachwork/Sunward_Cars.mp4';
+ }
  if(current!==key) {
   current=key;
   byId('format').textContent=track.format;
@@ -71,7 +106,7 @@ function route() {
   track.items.forEach((item,i)=>{
    const a=document.createElement('a'),thumb=new Image(),label=document.createElement('small');
    a.href='#'+key+'/'+i;
-   thumb.src='thumbs/'+item.path.split('/').pop().replace('.png','.jpg');
+   thumb.src=item.thumb||('thumbs/'+item.path.split('/').pop().replace('.png','.jpg'));
    thumb.alt='';
    label.textContent=item.mark;
    a.append(thumb,label,item.title);
@@ -91,7 +126,7 @@ function route() {
  }
 }
 window.addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ if(!movie.hidden||e.altKey||e.ctrlKey||e.metaKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
  e.preventDefault();
  location.hash=byId(e.key==='ArrowLeft'?'prev':'next').hash;
 });

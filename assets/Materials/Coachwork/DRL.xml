@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_AutoLightGuide.shader" />
+  <parameter name="phosphor" value="0.70837578 0.86315721 0.9911021 1.58" />
+  <parameter name="settings" value="0.15 0.139 0.072 0" />
+</material>
