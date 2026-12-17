@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_Surface.shader" />
+  <surfacetexture name="diffuse_tex" texture="Textures/Sunward/BrackishStone_D.png" type="Texture2D" />
+  <surfacetexture name="relief_tex" texture="Textures/Sunward/BrackishStone_N.png" type="Texture2D" />
+  <surfacetexture name="mask_tex" texture="Textures/Sunward/BrackishStone_M.png" type="Texture2D" />
+  <parameter name="pigment" value="0.0122864884 0.0648032667 0.0241576324 1" />
+  <parameter name="tiling" value="2.381" />
+  <parameter name="rough_gain" value="0.132" />
+  <parameter name="metal_gain" value="0.24" />
+  <parameter name="glow" value="0" />
+</material>

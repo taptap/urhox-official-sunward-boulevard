@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_Surface.shader" />
+  <surfacetexture name="diffuse_tex" texture="Textures/Sunward/DuckCloth_D.png" type="Texture2D" />
+  <surfacetexture name="relief_tex" texture="Textures/Sunward/DuckCloth_N.png" type="Texture2D" />
+  <surfacetexture name="mask_tex" texture="Textures/Sunward/DuckCloth_M.png" type="Texture2D" />
+  <parameter name="pigment" value="1 0.913098652 0.672443157 1" />
+  <parameter name="tiling" value="3.741" />
+  <parameter name="rough_gain" value="0.92" />
+  <parameter name="metal_gain" value="0" />
+  <parameter name="glow" value="0" />
+  <parameter name="sky_visibility" value="0.47" />
+</material>

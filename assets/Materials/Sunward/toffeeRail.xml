@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_Surface.shader" />
+  <surfacetexture name="diffuse_tex" texture="Textures/Sunward/CafeWalnut_D.png" type="Texture2D" />
+  <surfacetexture name="relief_tex" texture="Textures/Sunward/CafeWalnut_N.png" type="Texture2D" />
+  <surfacetexture name="mask_tex" texture="Textures/Sunward/CafeWalnut_M.png" type="Texture2D" />
+  <parameter name="pigment" value="0.55834039 0.341914425 0.147027266 1" />
+  <parameter name="tiling" value="2.4" />
+  <parameter name="rough_gain" value="0.816" />
+  <parameter name="metal_gain" value="0" />
+  <parameter name="glow" value="0" />
+</material>

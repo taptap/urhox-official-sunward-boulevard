@@ -1,0 +1,3 @@
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_Steam.shader" />
+</material>

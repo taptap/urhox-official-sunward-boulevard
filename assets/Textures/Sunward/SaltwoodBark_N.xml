@@ -1,0 +1,5 @@
+<texture>
+  <srgb enable="false" />
+  <mipmap enable="true" />
+  <filter mode="anisotropic" anisotropy="8" />
+</texture>

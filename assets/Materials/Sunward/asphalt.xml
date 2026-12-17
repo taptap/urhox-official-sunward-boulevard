@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_Road.shader" />
+  <surfacetexture name="diffuse_tex" texture="Textures/Sunward/bitumen_D.png" type="Texture2D" />
+  <surfacetexture name="relief_tex" texture="Textures/Sunward/bitumen_N.png" type="Texture2D" />
+  <surfacetexture name="mask_tex" texture="Textures/Sunward/bitumen_M.png" type="Texture2D" />
+  <surfacetexture name="wear_tex" texture="Textures/Sunward/LaneWeather_D.png" type="Texture2D" />
+  <parameter name="pigment" value="0.117803117 0.130758307 0.140995753 1" />
+  <parameter name="tiling" value="0.12861" />
+  <parameter name="rough_gain" value="0.858" />
+  <parameter name="metal_gain" value="0" />
+  <parameter name="glow" value="0" />
+</material>

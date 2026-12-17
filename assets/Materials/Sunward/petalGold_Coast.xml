@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_SeaBreeze.shader" />
+  <surfacetexture name="diffuse_tex" texture="Textures/Sunward/DuckCloth_D.png" type="Texture2D" />
+  <surfacetexture name="relief_tex" texture="Textures/Sunward/DuckCloth_N.png" type="Texture2D" />
+  <surfacetexture name="mask_tex" texture="Textures/Sunward/DuckCloth_M.png" type="Texture2D" />
+  <parameter name="pigment" value="0.930110858 0.40197778 0.019382361 1" />
+  <parameter name="tiling" value="0.8" />
+  <parameter name="rough_gain" value="0.617" />
+  <parameter name="metal_gain" value="0" />
+  <parameter name="glow" value="0" />
+</material>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_Surface.shader" />
+  <surfacetexture name="diffuse_tex" texture="Textures/Sunward/FruitSkin_D.png" type="Texture2D" />
+  <surfacetexture name="relief_tex" texture="Textures/Sunward/FruitSkin_N.png" type="Texture2D" />
+  <surfacetexture name="mask_tex" texture="Textures/Sunward/FruitSkin_M.png" type="Texture2D" />
+  <parameter name="pigment" value="0.00856812562 0.0116122452 0.0116122452 1" />
+  <parameter name="tiling" value="4.955" />
+  <parameter name="rough_gain" value="0.735" />
+  <parameter name="metal_gain" value="0.095" />
+  <parameter name="glow" value="0" />
+</material>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_Surface.shader" />
+  <surfacetexture name="diffuse_tex" texture="Textures/Sunward/SaltwoodBark_D.png" type="Texture2D" />
+  <surfacetexture name="relief_tex" texture="Textures/Sunward/SaltwoodBark_N.png" type="Texture2D" />
+  <surfacetexture name="mask_tex" texture="Textures/Sunward/SaltwoodBark_M.png" type="Texture2D" />
+  <parameter name="pigment" value="0.12743768 0.0953074666 0.0648032667 1" />
+  <parameter name="tiling" value="1.358" />
+  <parameter name="rough_gain" value="0.792" />
+  <parameter name="metal_gain" value="0" />
+  <parameter name="glow" value="0" />
+</material>

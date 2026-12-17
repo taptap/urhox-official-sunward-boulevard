@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_Window.shader" />
+  <parameter name="pigment" value="0.116970668 0.191201683 0.201556254 0.154" />
+  <parameter name="rough_gain" value="0.048" />
+  <parameter name="metal_gain" value="0.123" />
+  <parameter name="dielectric" value="0.26" />
+  <parameter name="mirror_strength" value="0" />
+  <parameter name="reflection_gain" value="0.083" />
+</material>

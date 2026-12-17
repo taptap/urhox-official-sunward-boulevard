@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_Surface.shader" />
+  <surfacetexture name="diffuse_tex" texture="Textures/Sunward/powder_D.png" type="Texture2D" />
+  <surfacetexture name="relief_tex" texture="Textures/Sunward/powder_N.png" type="Texture2D" />
+  <surfacetexture name="mask_tex" texture="Textures/Sunward/powder_M.png" type="Texture2D" />
+  <parameter name="pigment" value="0.0318960331 0.181164244 0.2195262 1" />
+  <parameter name="tiling" value="1.73" />
+  <parameter name="rough_gain" value="0.578" />
+  <parameter name="metal_gain" value="0.223" />
+  <parameter name="glow" value="0" />
+</material>

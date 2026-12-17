@@ -1,0 +1,6 @@
+{
+  "project_id": "urhox-official-sunward-boulevard",
+  "name": "urhox-official-sunward-boulevard",
+  "version": "1.0.0",
+  "entry": "LuaScripts/main.lua"
+}

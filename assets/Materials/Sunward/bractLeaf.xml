@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_Foliage.shader" />
+  <surfacetexture name="diffuse_tex" texture="Textures/Sunward/CoastalVeins_D.png" type="Texture2D" />
+  <surfacetexture name="relief_tex" texture="Textures/Sunward/CoastalVeins_N.png" type="Texture2D" />
+  <surfacetexture name="mask_tex" texture="Textures/Sunward/CoastalVeins_M.png" type="Texture2D" />
+  <parameter name="pigment" value="0.114435374 0.242281122 0.0202885631 1" />
+  <parameter name="tiling" value="1" />
+  <parameter name="rough_gain" value="0.674" />
+  <parameter name="metal_gain" value="0" />
+  <parameter name="glow" value="0" />
+</material>

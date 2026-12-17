@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>向阳大道 · Sunward Boulevard</title>
+<style>
+:root{--paper:#f8f3e7;--dim:#abbeb9;--rule:#344845;--gold:#f7bb73;--mint:#94d7ca;font:15px/1.55 "Microsoft YaHei UI","PingFang SC",sans-serif;background:#101a1c;color:var(--paper)}
+*{box-sizing:border-box}
+body{margin:auto;width:min(94%,1520px)}
+header,nav,.caption,.stamp,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{padding:25px 0 18px;border-bottom:1px solid var(--rule)}
+h1{font:normal clamp(1.7rem,3vw,2.6rem)/1.1 Georgia,serif;letter-spacing:-.025em;margin:0}
+h1 span{color:var(--gold);margin-left:14px;font:500 15px/1.6 "Microsoft YaHei UI",sans-serif;letter-spacing:.2em}
+nav{gap:3px;border:1px solid var(--rule);border-radius:24px;padding:4px}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--gold)}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+nav a{padding:6px 16px;border-radius:20px;font-size:14px}
+nav a[aria-current]{background:var(--mint);color:#0d2425}
+.stamp{padding:15px 0;color:var(--dim);font:13px/1.5 Consolas,monospace;letter-spacing:.065em}
+.stamp b{color:var(--gold);font-weight:normal}
+.screen{width:min(100%,calc((100svh - 308px) * 16 / 9));min-width:min(100%,540px);margin:auto}
+.hero img{display:block;width:100%;aspect-ratio:16/9;background:#080d0e;object-fit:contain}
+.caption{margin:16px 0 24px}
+.caption strong{font-size:20px;font-weight:500}
+.caption a{font-size:14px;color:var(--mint)}
+#rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px 14px;padding:19px 0 31px;border-top:1px solid var(--rule)}
+#rail a{min-width:0;font-size:13px}
+#rail img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;margin-bottom:7px}
+#rail a[aria-current] img{outline:2px solid var(--gold);outline-offset:-2px}
+#rail a[aria-current]{color:var(--gold)}
+#rail small{color:var(--dim);font:12px Consolas,monospace;margin-right:7px}
+footer{color:var(--dim);font-size:12px;border-top:1px solid var(--rule);padding:16px 0 30px}
+.steps{display:flex;align-items:center;gap:11px}.steps #number{font:13px Consolas,monospace;color:var(--dim)}#prev,#next{display:grid;place-items:center;border-radius:50%;border:1px solid var(--rule);width:33px;height:33px;font-size:18px}#open{margin-left:10px}#prev:hover,#next:hover{color:var(--gold);border-color:var(--gold)}
+@media(max-width:800px){header{gap:18px;justify-content:center}nav{width:100%}nav a{padding:6px 3px;flex:1;white-space:nowrap;text-align:center;font-size:13px}h1 span{margin-left:9px;font-size:13px}.caption{gap:8px}.caption strong{font-size:17px}#rail{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:530px){h1{font-size:23px}h1 span{font-size:12px}nav a{font-size:12px}.caption{align-items:start;flex-direction:column}.steps{width:100%}#open{margin-left:auto}#rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 9px}.stamp{font-size:11px;letter-spacing:0;gap:6px}.caption a{font-size:12px}}
+</style>
+</head>
+<body>
+<header><h1>Sunward Boulevard<span>向阳大道</span></h1>
+<nav aria-label="浏览内容"><a href="#stills">4K 剧照</a><a href="#walk">街区漫游</a><a href="#views">实机机位</a></nav></header>
+<main>
+<section class="screen" aria-label="画面">
+<div class="stamp"><b>URHOX / SUNWARD</b><span id="format"></span></div>
+<a class="hero" id="large" href="stills/10_Solano.jpg" target="_blank" rel="noopener"><img id="image" src="stills/10_Solano.jpg" alt="午后的双门车"></a>
+<div class="caption"><strong id="caption" aria-live="polite">午后的双门车</strong><div class="steps"><a id="prev" aria-label="上一张" href="#stills/8">←</a><span id="number">10 / 13</span><a id="next" aria-label="下一张" href="#stills/10">→</a><a id="open" href="stills/10_Solano.jpg" target="_blank" rel="noopener">查看原图 ↗</a></div></div>
+</section>
+<div id="rail" aria-label="画面索引"></div>
+</main>
+<footer><span>用左右方向键切换画面。点击大图查看原始尺寸。</span><a href="../README.md">项目说明 ↗</a></footer>
+<script>
+'use strict';
+const tracks={"stills":{"format":"4K UHD · 13 张剧照","items":[{"path":"stills/01_Diner.jpg","title":"餐厅街口","mark":"01"},{"path":"stills/02_Terrace.jpg","title":"红伞露台","mark":"02"},{"path":"stills/03_Coffee_and_Pie.jpg","title":"咖啡与甜点","mark":"03"},{"path":"stills/04_House_Blend.jpg","title":"杯沿的热气","mark":"04"},{"path":"stills/05_Breakfast.jpg","title":"蓝莓松饼","mark":"05"},{"path":"stills/06_Crossing.jpg","title":"穿过十字街","mark":"06"},{"path":"stills/07_Citrus.jpg","title":"鲜果摊","mark":"07"},{"path":"stills/08_Jollies.jpg","title":"披萨店的炉火","mark":"08"},{"path":"stills/09_Rococo.jpg","title":"红宝石橱窗","mark":"09"},{"path":"stills/10_Solano.jpg","title":"午后的双门车","mark":"10"},{"path":"stills/11_Headlights.jpg","title":"车灯与格栅","mark":"11"},{"path":"stills/12_Thompson.jpg","title":"金色街角","mark":"12"},{"path":"stills/13_Palms.jpg","title":"棕榈大道","mark":"13"}]},"walk":{"format":"1080p · 3 张漫游留帧","items":[{"path":"stills/Walk_Start.jpg","title":"餐厅街出发","mark":"01"},{"path":"stills/Walk_Avenue.jpg","title":"棕榈林荫大道","mark":"02"},{"path":"stills/Walk_Finish.jpg","title":"钟楼与商店","mark":"03"}]},"views":{"format":"1080p · 7 个实机机位","items":[{"path":"shots/00_Aerial_Overview.png","title":"街区鸟瞰","mark":"00"},{"path":"shots/01_Diner_Highrise_Approach.png","title":"餐厅与高楼","mark":"01"},{"path":"shots/02_Corner_Turn_Palms.png","title":"棕榈路口","mark":"02"},{"path":"shots/03_Palm_Avenue_Lookback.png","title":"林荫道回望","mark":"03"},{"path":"shots/04_Median_Crosswalk.png","title":"中央绿带","mark":"04"},{"path":"shots/05_Thompson_ArtDeco_Corner.png","title":"金色街角","mark":"05"},{"path":"shots/06_Jollies_Storefront_Closeup.png","title":"披萨店与珠宝店","mark":"06"}]}};
+const byId=id=>document.getElementById(id);
+const rail=byId('rail');
+let current='';
+function route() {
+ let [key,value]=location.hash.slice(1).split('/');
+ if(!Object.hasOwn(tracks,key))key='stills';
+ const track=tracks[key],count=track.items.length;
+ const index=/^[0-9]+$/.test(value)?Math.min(count-1,Number(value)):key==='stills'?9:0;
+ if(current!==key) {
+  current=key;
+  byId('format').textContent=track.format;
+  for(const a of document.querySelectorAll('nav a')){
+   if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  }
+  rail.replaceChildren();
+  track.items.forEach((item,i)=>{
+   const a=document.createElement('a'),thumb=new Image(),label=document.createElement('small');
+   a.href='#'+key+'/'+i;
+   thumb.src='thumbs/'+item.path.split('/').pop().replace('.png','.jpg');
+   thumb.alt='';
+   label.textContent=item.mark;
+   a.append(thumb,label,item.title);
+   rail.append(a);
+  });
+ }
+ const item=track.items[index];
+ byId('caption').textContent=item.title;
+ byId('open').href=byId('large').href=item.path;
+ byId('image').src=item.path;
+ byId('image').alt=item.title;
+ byId('number').textContent=String(index+1).padStart(2,'0')+' / '+String(count).padStart(2,'0');
+ byId('prev').href='#'+key+'/'+((index-1+count)%count);
+ byId('next').href='#'+key+'/'+((index+1)%count);
+ for(const [j,link] of [...rail.children].entries()){
+  if(j===index)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current');
+ }
+}
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();
+ location.hash=byId(e.key==='ArrowLeft'?'prev':'next').hash;
+});
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>

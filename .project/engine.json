@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "rendering": {
+    "pipeline": "deferred"
+  },
+  "shadows": {
+    "temporal": {
+      "enabled": true,
+      "static_cache": true,
+      "max_atlas_bytes": 268435456
+    }
+  }
+}

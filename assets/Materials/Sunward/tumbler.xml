@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_Glass.shader" />
+  <surfacetexture name="diffuse_tex" texture="Textures/Sunward/neutral_D.png" type="Texture2D" />
+  <surfacetexture name="relief_tex" texture="Textures/Sunward/neutral_N.png" type="Texture2D" />
+  <surfacetexture name="mask_tex" texture="Textures/Sunward/neutral_M.png" type="Texture2D" />
+  <parameter name="pigment" value="0.40197778 0.603827339 0.644479682 0.21" />
+  <parameter name="tiling" value="1" />
+  <parameter name="rough_gain" value="0.074" />
+  <parameter name="metal_gain" value="0" />
+  <parameter name="glow" value="0" />
+  <parameter name="dielectric" value="0.685" />
+</material>

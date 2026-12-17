@@ -1,0 +1,93 @@
+[
+  {
+    "label": "The corner",
+    "first": 0,
+    "frames": 88,
+    "lens": 31,
+    "fstop": 5.6
+  },
+  {
+    "label": "Terrace",
+    "first": 88,
+    "frames": 78,
+    "lens": 29,
+    "fstop": 3.5
+  },
+  {
+    "label": "Coffee and pie",
+    "first": 166,
+    "frames": 70,
+    "lens": 46,
+    "fstop": 3.2
+  },
+  {
+    "label": "House blend",
+    "first": 236,
+    "frames": 74,
+    "lens": 42,
+    "fstop": 4.4
+  },
+  {
+    "label": "On the griddle",
+    "first": 310,
+    "frames": 87,
+    "lens": 43,
+    "fstop": 4.5
+  },
+  {
+    "label": "The crossing",
+    "first": 397,
+    "frames": 65,
+    "lens": 29,
+    "fstop": 6.3
+  },
+  {
+    "label": "Citrus",
+    "first": 462,
+    "frames": 80,
+    "lens": 38,
+    "fstop": 3.2
+  },
+  {
+    "label": "Counter service",
+    "first": 542,
+    "frames": 84,
+    "lens": 31,
+    "fstop": 3.6
+  },
+  {
+    "label": "The jeweller",
+    "first": 626,
+    "frames": 65,
+    "lens": 81,
+    "fstop": 4.0
+  },
+  {
+    "label": "The Solano",
+    "first": 691,
+    "frames": 86,
+    "lens": 35,
+    "fstop": 3.6
+  },
+  {
+    "label": "Sealed beam",
+    "first": 777,
+    "frames": 82,
+    "lens": 47,
+    "fstop": 4.45
+  },
+  {
+    "label": "Thompson",
+    "first": 859,
+    "frames": 80,
+    "lens": 31,
+    "fstop": 5.6
+  },
+  {
+    "label": "Palms to the bay",
+    "first": 939,
+    "frames": 104,
+    "lens": 32,
+    "fstop": 5.6
+  }
+]

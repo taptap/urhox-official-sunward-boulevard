@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_Enamel.shader" />
+  <surfacetexture name="diffuse_tex" texture="Textures/Sunward/flake_D.png" type="Texture2D" />
+  <surfacetexture name="relief_tex" texture="Textures/Sunward/flake_N.png" type="Texture2D" />
+  <surfacetexture name="mask_tex" texture="Textures/Sunward/flake_M.png" type="Texture2D" />
+  <parameter name="pigment" value="0.461532447 0.0361434322 0.0260739582 1" />
+  <parameter name="tiling" value="1.93" />
+  <parameter name="rough_gain" value="0.242" />
+  <parameter name="metal_gain" value="0.313" />
+  <parameter name="glow" value="0" />
+</material>
