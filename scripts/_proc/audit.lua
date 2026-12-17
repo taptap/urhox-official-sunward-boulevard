@@ -1,4 +1,42 @@
 -- Offline acceptance test on the exact disk scene. No game input or desktop events are injected.
+-- Exercise actual drawables synchronously. The offline audit exits before the
+-- normal PostUpdate callback can run.
+local function checkVisibility(stage)
+    local vis=assert(stage.visibility,"street visibility not loaded")
+    assert(vis.enabled and #vis.items>0,"street visibility disabled or empty")
+    local position=stage.node.position
+    local original={}
+    for i,model in ipairs(vis.items) do original[i]=model.viewMask end
+
+    local function sample(x,height)
+        stage.node.position=Vector3(x,height,1.5)
+        vis:update()
+        local hidden={}
+        for i,model in ipairs(vis.items) do
+            if model.viewMask~=original[i] then
+                assert(model.viewMask==0,"unexpected change to a drawable mask")
+                hidden[#hidden+1]=i
+            end
+        end
+        return table.concat(hidden,",")
+    end
+
+    -- Adjacent 1 m standing cells share a 2 m crouching cell.
+    local left=sample(74.5,1.7)
+    local right=sample(75.5,1.7)
+    assert(left~="" and right~="" and left~=right,"standing cells did not change")
+    local low=sample(75.5,1.01)
+    assert(low~="" and low~=right and sample(74.5,1.01)==low,"crouching cell")
+    assert(sample(74.5,1.7)==left,"standing masks not restored")
+    vis.enabled=false
+    assert(sample(74.5,1.7)=="","disabled visibility left hidden models")
+    vis.enabled=true
+    assert(sample(74.5,1.7)==left,"visibility did not resume")
+    assert(sample(1000,1.7)=="","outside coverage left hidden models")
+    stage.node.position=position
+    print("SUNWARD checked visibility cells, eye height and mask restoration")
+end
+
 local function audit()
     local stage=require("LuaScripts.Stage").open()
     local world=stage.scene
@@ -9,6 +47,7 @@ local function audit()
     print("SUNWARD grade active, one scene camera, storefront glass loaded")
     assert(math.abs(stage.camera.fov-stage.timeline.walk[1][6])<.0001,"editor and player camera")
     print(string.format("SUNWARD matching editor and walking FOV %.6f",stage.camera.fov))
+    checkVisibility(stage)
     local player=require("LuaScripts.Walk").new(stage)
     local physics=player.physics
     local nodes=world:GetChildrenWithComponent("StaticModel",true)
