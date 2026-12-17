@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_AutoBrightwork.shader" />
+  <surfacetexture name="bay_map" texture="Textures/Coachwork/Bay1463.png" type="Texture2D" />
+  <parameter name="bay" value="-22.186001 1.05 105.136 1" />
+  <parameter name="alloy" value="0.093058963 0.099898728 0.11443537 0.28" />
+  <parameter name="polish" value="0.8 0.17 0 0" />
+</material>

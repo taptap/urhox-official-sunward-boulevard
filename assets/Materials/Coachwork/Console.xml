@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_AutoTrim.shader" />
+  <surfacetexture name="pattern_map" texture="Textures/Coachwork/sf90_int.png" type="Texture2D" />
+  <parameter name="stock" value="0.90466117 0.90466117 0.90466117 0.43" />
+  <parameter name="surface" value="0.14 0 1 0.17" />
+</material>

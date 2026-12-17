@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_AutoLacquer.shader" />
+  <surfacetexture name="bay_map" texture="Textures/Coachwork/Bay1461.png" type="Texture2D" />
+  <surfacetexture name="flakes" texture="Textures/Coachwork/Mica.png" type="Texture2D" />
+  <parameter name="bay" value="-46.080002 1.05 114.918 1" />
+  <parameter name="lacquer" value="0.02121901 0.1682694 0.11953843 0.41" />
+  <parameter name="finish" value="0.263 0.126 0.41 0.96" />
+</material>

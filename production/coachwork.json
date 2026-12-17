@@ -1,0 +1,287 @@
+{
+  "cars": [
+    {
+      "bay": 1451,
+      "name": "SF90_Rosso",
+      "kind": "sf90",
+      "position": [
+        -29.9150009,
+        0.001,
+        105.447998
+      ],
+      "orientation": "0.710799 0 -0.703395 0",
+      "contact": 4198
+    },
+    {
+      "bay": 1453,
+      "name": "918_Platinum",
+      "kind": "porsche918",
+      "position": [
+        26.5049992,
+        0.001,
+        -5.12900019
+      ],
+      "orientation": "0.708956 0 0.705253 0",
+      "contact": 4199
+    },
+    {
+      "bay": 1455,
+      "name": "Roadster_Corallo",
+      "kind": "ferrari",
+      "position": [
+        38.2900009,
+        0.001,
+        5.05000019
+      ],
+      "orientation": "0.703395 0 -0.710799 0",
+      "contact": 4200
+    },
+    {
+      "bay": 1457,
+      "name": "G63_Ink",
+      "kind": "g63",
+      "position": [
+        9.7130003,
+        0.001,
+        46.0200005
+      ],
+      "orientation": "0.999992 0 -0.00392698 0",
+      "contact": 4201
+    },
+    {
+      "bay": 1459,
+      "name": "Roadster_Ivory",
+      "kind": "ferrari",
+      "position": [
+        -9.7159996,
+        0.001,
+        78.9219971
+      ],
+      "orientation": "-0.00418878 0 0.999991 0",
+      "contact": 4202
+    },
+    {
+      "bay": 1461,
+      "name": "G63_Lagoon",
+      "kind": "g63",
+      "position": [
+        -46.0800018,
+        0.001,
+        114.917999
+      ],
+      "orientation": "0.711352 0 0.702836 0",
+      "contact": 4203
+    },
+    {
+      "bay": 1463,
+      "name": "918_Cobalt",
+      "kind": "porsche918",
+      "position": [
+        -22.1860008,
+        0.001,
+        105.136002
+      ],
+      "orientation": "0.704944 0 -0.709263 0",
+      "contact": 4204
+    }
+  ],
+  "geometry": {
+    "sf90": [
+      {
+        "stem": "SF90",
+        "materials": [
+          "Brake",
+          "DRL",
+          "Projector",
+          "Grille",
+          "Weave",
+          "Coach",
+          "Piano",
+          "Chrome",
+          "Satin",
+          "Optic",
+          "FlagGreen",
+          "Charcoal",
+          "Alloy",
+          "Cabin",
+          "Rubber",
+          "RossoTrim",
+          "RedHide",
+          "Mirror",
+          "Bright",
+          "Ceramic",
+          "Crest",
+          "Tyre",
+          "Graphite",
+          "Diamond",
+          "Rotor",
+          "Titanium",
+          "Caliper",
+          "Cloth",
+          "ConsoleBlack",
+          "Hide",
+          "Grain",
+          "Harness",
+          "Console",
+          "ConsoleGlass"
+        ],
+        "triangles": [
+          507487,
+          120296,
+          26331
+        ]
+      },
+      {
+        "stem": "SF90_Glass",
+        "materials": [
+          "Smoke",
+          "LampLens",
+          "Windshield",
+          "StopLens"
+        ],
+        "triangles": [
+          3424,
+          3180,
+          518
+        ]
+      }
+    ],
+    "porsche918": [
+      {
+        "stem": "918",
+        "materials": [
+          "Brake",
+          "Carbon",
+          "Shield",
+          "Cabin",
+          "Grille",
+          "Projector",
+          "Hide",
+          "Satin",
+          "Alloy",
+          "Piano",
+          "Rubber",
+          "Coach",
+          "Chrome",
+          "Optic",
+          "Mirror",
+          "Plate",
+          "RedOptic",
+          "DRL",
+          "Tyre",
+          "Diamond",
+          "Graphite",
+          "RossoTrim",
+          "Rotor",
+          "Titanium",
+          "Acid",
+          "Display",
+          "DisplayAlt",
+          "Stitch",
+          "ConsoleBlack"
+        ],
+        "triangles": [
+          332588,
+          119393,
+          20618
+        ]
+      },
+      {
+        "stem": "918_Glass",
+        "materials": [
+          "LampLens",
+          "StopLens",
+          "Windshield"
+        ],
+        "triangles": [
+          6535,
+          5396,
+          1298
+        ]
+      }
+    ],
+    "g63": [
+      {
+        "stem": "G63",
+        "materials": [
+          "Brake",
+          "DRL",
+          "Projector",
+          "Rubber",
+          "Graphite",
+          "Coach",
+          "Chrome",
+          "Registration",
+          "Caliper",
+          "Diamond",
+          "Tyre",
+          "Rotor",
+          "Cabin"
+        ],
+        "triangles": [
+          336585,
+          85609,
+          19796
+        ]
+      },
+      {
+        "stem": "G63_Glass",
+        "materials": [
+          "Windshield",
+          "LampLens",
+          "Indicator",
+          "StopLens",
+          "RoofGlass"
+        ],
+        "triangles": [
+          19714,
+          3794,
+          3794
+        ]
+      }
+    ],
+    "ferrari": [
+      {
+        "stem": "Roadster",
+        "materials": [
+          "RedHide",
+          "Charcoal",
+          "Titanium",
+          "Projector",
+          "Signal",
+          "Hide",
+          "Cabin",
+          "Rubber",
+          "Chrome",
+          "Carpet",
+          "Carbon",
+          "Tan",
+          "Coach",
+          "ShieldBlue",
+          "Crest",
+          "Diamond",
+          "Tyre"
+        ],
+        "triangles": [
+          306970,
+          114802,
+          20226
+        ]
+      },
+      {
+        "stem": "Roadster_Glass",
+        "materials": [
+          "StopLens",
+          "Glass"
+        ],
+        "triangles": [
+          35144,
+          32624,
+          13431
+        ]
+      }
+    ]
+  },
+  "bindings": 706,
+  "materials": 109
+}

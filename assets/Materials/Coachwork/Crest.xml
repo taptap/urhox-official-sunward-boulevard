@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_AutoTrim.shader" />
+  <parameter name="stock" value="0.86315721 0.43965717 0.0097212173 0.26" />
+  <parameter name="surface" value="0.36 0 0 0" />
+</material>

@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_AutoRubber.shader" />
+  <surfacetexture name="sidewall" texture="Textures/Coachwork/Sidewall.png" type="Texture2D" />
+</material>
