@@ -90,6 +90,7 @@ def finish_lighting(root):
     sun = root.find(".//component[@type='Light']")
     assert sun.find("attribute[@name='Light Type']").get('value') == 'Directional'
     set_fields(sun, {'Source Angle':0.82,'Shadow Intensity':.012,
+                     'Temporal Shadows':'true','Temporal Shadow Intervals':(1,1,2,4),
                      'Color':(1.,.96,.922,1.),'Brightness Multiplier':8.46})
     # Local lights are authored independently of the sun.
     # Broad warm fill on the shadow side, pin spots confined to jewellery.

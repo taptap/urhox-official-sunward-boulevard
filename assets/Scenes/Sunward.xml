@@ -72370,6 +72370,7 @@
 				<attribute name="Depth Constant Bias" value="2.1e-05" />
 				<attribute name="Depth Slope Bias" value="1.68" />
 				<attribute name="Max Extrusion" value="132" />
+				<attribute name="Temporal Shadows" value="true" />
 				<attribute name="Temporal Shadow Intervals" value="1 1 2 4" />
 				<attribute name="Volumetric Fog Intensity" value="0.68" />
 			</component>

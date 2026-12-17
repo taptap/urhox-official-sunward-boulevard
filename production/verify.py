@@ -120,6 +120,11 @@ def verify():
     comps=collections.Counter(c.get('type') for c in root.iter('component'))
     for kind in ['Octree','PhysicsWorld','Zone','SkyAtmosphere','VolumetricCloud','SkyLightCapture','Camera','DepthOfField']:
         assert comps[kind]==1,kind
+    temporal=read(base/'.project/engine.json')['shadows']['temporal']
+    assert temporal['enabled'] and temporal['static_cache'], 'temporal shadow configuration'
+    suns=[fields(c) for c in root.iter('component') if c.get('type')=='Light' and fields(c).get('Light Type')=='Directional']
+    assert len(suns)==1 and suns[0].get('Temporal Shadows')=='true', 'temporal sun'
+    assert suns[0]['Temporal Shadow Intervals']=='1 1 2 4' and suns[0]['Cast Shadows']=='true'
     zone=fields(root.find(".//component[@type='Zone']"))
     assert zone.get('Tonemap Mode')=='LUT' and zone.get('Tonemap LUT Enabled')=='true'
     kind,path_lut=zone['Tonemap LUT'].split(';')
@@ -190,7 +195,8 @@ def verify():
                 editor_start_fov_y=player_fov,tonemap_lut=path_lut,tonemap_sha256=sha(lut),
                 glazed_frontages=sorted(glass_owners),
                 parked_cars=len(by_bay),grounded_unique_wheels=sum(wheels.values()),
-                static_colliders=comps['CollisionShape'],lights=comps['Light'])
+                static_colliders=comps['CollisionShape'],lights=comps['Light'],
+                sun_intervals=suns[0]['Temporal Shadow Intervals'],temporal_shadow_budget=temporal['max_atlas_bytes'])
     return result
 if __name__=='__main__':
     result=verify()

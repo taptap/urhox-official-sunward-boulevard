@@ -7,7 +7,7 @@
     "temporal": {
       "enabled": true,
       "static_cache": true,
-      "max_atlas_bytes": 268435456
+      "max_atlas_bytes": 1073741824
     }
   }
 }

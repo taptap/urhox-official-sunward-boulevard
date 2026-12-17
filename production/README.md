@@ -31,6 +31,10 @@ python -B production/runtime.py preview -demo --size 1280 720 --frames 68
 
 [街道材质工具](street_materials.py) 维护建筑、设备与植物材质分组、贴图复用及常量采样。运行 `python -B production/street_materials.py` 可验证合批可逆性，需要 NumPy 和 Pillow。详见[生成与维护说明](efficiency.md)。
 
+## 太阳光与静态阴影缓存
+
+用 [时序阴影对照工具](sun_shadows.py) 单独测普通 CSM、Temporal CSM 和 Temporal CSM 加静态深度缓存。三组均保留完整画质与街面遮挡。详见[开关与复测方法](efficiency.md)。
+
 ## 重新录制
 
 运行和静态检查仅使用 Python 标准库。录制需 NumPy、Pillow、FFmpeg 和 ffprobe，可选 Numba 加速图像累积。准备约 35 GiB 的帧序列空间，另为 Runtime 和输出视频预留空间。
