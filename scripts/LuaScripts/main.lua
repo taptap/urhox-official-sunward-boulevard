@@ -1,4 +1,4 @@
--- Launch with Play. 0–6 survey the city, F7 / F8 replay the film or walking route.
+-- Play.cmd supplies -demo. Editor Play defaults to free roam. F7 / F8 replay either track.
 local stage,walker,display
 local mode,playback,view,locked
 local function cursor(active)
@@ -22,6 +22,13 @@ function Start()
     walker=require("LuaScripts.Walk").new(stage)
     display=require("LuaScripts.Display").new(stage)
     mode="play"
+    for _,arg in ipairs(GetArguments()) do
+        if arg=="-demo" then
+            startTrack("film")
+            break
+        end
+    end
+    print("SUNWARD startup "..mode)
     cursor(true)
     SubscribeToEvent("Update","SunwardUpdate")
 end
