@@ -96,7 +96,13 @@ def run(script='LuaScripts/main.lua',width=1920,height=1080,headless=False,timeo
     hash_exe=sha(exe)
     logs=cache/'logs';logs.mkdir(parents=True,exist_ok=True)
     logfile=logs/(label+'-'+str(time.time_ns()//1000000)+'.log')
-    argv=[str(exe),script,'-tapcode_dir='+base.as_posix(),'-tool_mode','-log','info']
+    argv=[str(exe),script,'-tapcode_dir='+base.as_posix(),'-log','info']
+    # Tool mode hides the Windows window. Play uses the same staged resources
+    # in an interactive, local-only session without a login screen.
+    if interactive:
+        argv+=['-p','ResCache;Res','-skip_login']
+    else:
+        argv.append('-tool_mode')
     if headless:argv+=['-graphicsheadless']
     else:argv+=['-w','-x',str(width),'-y',str(height),'-nolimit','-width='+str(width),'-height='+str(height)]
     argv+=list(extra)
@@ -152,6 +158,8 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('task',choices=('meta','preview','play','verify','editor-version'))
     parser.add_argument('--script',default='LuaScripts/main.lua')
+    parser.add_argument('-demo','--demo',action='store_true',help='Start the 13-shot film immediately')
+    parser.add_argument('-free','--free',dest='demo',action='store_false',help='Start in free roam (overrides Play.cmd)')
     parser.add_argument('--size',type=int,nargs=2,default=(1920,1080))
     parser.add_argument('--frames',type=int,default=96)
     parser.add_argument('--timeout',type=int,default=300)
@@ -159,7 +167,7 @@ if __name__=='__main__':
     if ns.task=='meta':meta()
     elif ns.task=='editor-version':print(installed()/'UrhoXRuntime.exe')
     else:
-        args=[]
+        args=['-demo'] if ns.demo else []
         if ns.task=='preview':
-            args=['-screenshot='+(cache/'preview.png').as_posix(),'-screenshot-frame='+str(ns.frames)]
+            args+=['-screenshot='+(cache/'preview.png').as_posix(),'-screenshot-frame='+str(ns.frames)]
         run(ns.script,*ns.size,timeout=None if ns.task=='play' else ns.timeout,extra=args,label=ns.task,interactive=ns.task=='play')

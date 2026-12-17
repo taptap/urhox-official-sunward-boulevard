@@ -4,14 +4,16 @@
 
 ## 检查与运行
 
+双击根目录的 `Play.cmd` 会自动传入 `-demo`。从命令行运行 `python -B production/runtime.py play -demo` 同样会立即播放 13 镜电影。直接运行 `python -B production/runtime.py play` 或 `.\Play.cmd -free` 进入自由漫游。需要调整镜头时参阅 [AI 说明书](../ai-dev-kit/SKILL.md)。
+
 ```powershell
 python -B production/runtime.py editor-version
 python -B production/verify.py
 python -B production/runtime.py verify --script _proc/audit.lua --size 960 540
-python -B production/runtime.py preview --size 1920 1080 --frames 108
+python -B production/runtime.py preview -demo --size 1280 720 --frames 68
 ```
 
-第一条命令显示实际选择的 Runtime 路径。静态检查核对项目标识、模型、材质、资源引用及碰撞网格。实机检查覆盖 75 组碰撞、镜头轨道、移动和轻量档切换，成功时输出 `SUNWARD AUDIT PASS`。最后一条命令从游戏入口截取 `.cache/preview.png`。
+第一条命令显示实际选择的 Runtime 路径。静态检查核对项目标识、模型、材质、资源引用及碰撞网格。实机检查覆盖 75 组碰撞、镜头轨道、移动和轻量档切换，成功时输出 `SUNWARD AUDIT PASS`。最后一条命令从电影开场截取 `.cache/preview.png`，去掉 `-demo` 可检查自由漫游起点。
 
 [关卡](../assets/Scenes/Sunward.xml) 内保存灯光、雾、天空、景深和 [Sea Glass 调色表](../assets/Textures/Sunward/SeaGlass.cube) 的引用。[Stage.lua](../scripts/LuaScripts/Stage.lua) 创建主视口，[Reflection.lua](../scripts/LuaScripts/Reflection.lua) 根据相机位置更新可见橱窗的反射。相邻橱窗共用最近立面的视点。改动店面位置或朝向后，请复核反射面和同支点模型的视图遮罩。
 
