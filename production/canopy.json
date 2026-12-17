@@ -1,0 +1,577 @@
+{
+  "models": {
+    "GroveFig": {
+      "source_sha256": "ff94feab0a33a59caf3023b1f248bc5d65ba7710dc70447256c0b90c163677bb",
+      "sha256": "f31eeb0cf3351da341b9af4bbb12b9e560af27c2b98b4c7d36d9cee60f54cbb4",
+      "vertices": 82060,
+      "source_centers": "1a337c3d01d3e4409b2060be85c205be43c102412f9875befd21ec3e5d91034137c1e1be58e9be3d3e0605419d3913bf54171fbeefbb04418764713c",
+      "source_materials": [
+        "treeBark",
+        "banyan",
+        "crown",
+        "fern",
+        "figLight"
+      ],
+      "source_triangles": [
+        7844,
+        8260,
+        4872,
+        4480,
+        4788
+      ],
+      "materials": [
+        "treeBark",
+        "Canopy"
+      ],
+      "triangles": [
+        30244,
+        15719,
+        8253,
+        4251
+      ],
+      "distances": [
+        0,
+        4.75,
+        9,
+        18
+      ],
+      "instances": 602
+    },
+    "PalmettoFar": {
+      "source_sha256": "fe03e7a98b1ae28e775284f274ab197b25ae55ec4de77ca831851ffc4edfff1d",
+      "sha256": "64403aba807336b834c840892a466d5d9ad41c84f352b4ac2f3ff80d94deed45",
+      "vertices": 22532,
+      "source_centers": "028b04bc6eb6a640accd8ebefa5f7cbd76de4941c7df30bf32ed193f1a412441fe9c28bff34e20bfde80374163e64abf9fe5013f516134413e8dbabfd9d52e3f72943c415f55183fe3ee143e9aa241412c81b9be",
+      "source_materials": [
+        "trunk",
+        "sage",
+        "dead",
+        "young",
+        "parrot",
+        "frond",
+        "crown"
+      ],
+      "source_triangles": [
+        536,
+        4448,
+        932,
+        36,
+        1076,
+        524,
+        1444
+      ],
+      "materials": [
+        "trunk",
+        "Canopy"
+      ],
+      "triangles": [
+        8996,
+        5582,
+        3389,
+        1711
+      ],
+      "distances": [
+        0,
+        10.5,
+        16,
+        26
+      ],
+      "instances": 613
+    },
+    "YoungPalm": {
+      "source_sha256": "ff647976d5b8755e69abbd20869df7a0b833166214cd2057ffde6670c4816b6a",
+      "sha256": "05ee426e85e5656d1637c4cedb250509da8c5ffd92f2a40fea4a3c7f2d6eb397",
+      "vertices": 78552,
+      "source_centers": "fbb81c3d13763e40e661a03ec083113d4ab0c43ffb1e133ecf33b83c3b195e404ed3c83e9cb983bd3d1de940f170203ff6075fbe15aeb940e3269b3f46233fbde70fc0409b17613f461c48bd8cfedd400ce4283fcd1bf93be50ad740def3a33fbd376abf6ba806411e298d3f80cc0ebf5d5600414bc1073f",
+      "source_materials": [
+        "trunk",
+        "trunkDark",
+        "trunkPale",
+        "sage",
+        "dead",
+        "tip",
+        "frond",
+        "parrot",
+        "young",
+        "crown"
+      ],
+      "source_triangles": [
+        2416,
+        864,
+        390,
+        8220,
+        2294,
+        546,
+        6184,
+        5896,
+        1152,
+        5312
+      ],
+      "materials": [
+        "trunk",
+        "trunkDark",
+        "trunkPale",
+        "Canopy"
+      ],
+      "triangles": [
+        33274,
+        19942,
+        11774,
+        5800
+      ],
+      "distances": [
+        0,
+        10.5,
+        16,
+        26
+      ],
+      "instances": 66
+    },
+    "StreetFig": {
+      "source_sha256": "39fe379a33009cca0ff20e78414673d2a62252b63423cde4609b54fe0630a37f",
+      "sha256": "4388b63976565b4e58e1fee358856812ba2890e895fcd04eeab0fd26621daa90",
+      "vertices": 318260,
+      "source_centers": "8972af3ef6b5c640e69f42bc1f269b3e63e18240f33bde3c309ccc3e6530d040843b903ddb6db13ebc49cd40439f86bd0fa1963e3441cd40113894bd1a4d903ef5aad04075284c3d",
+      "source_materials": [
+        "treeBark",
+        "trunkDark",
+        "fern",
+        "banyan",
+        "crown",
+        "figLight"
+      ],
+      "source_triangles": [
+        33236,
+        520,
+        16960,
+        33640,
+        16000,
+        17400
+      ],
+      "materials": [
+        "treeBark",
+        "trunkDark",
+        "Canopy"
+      ],
+      "triangles": [
+        117756,
+        54251,
+        27177,
+        13706
+      ],
+      "distances": [
+        0,
+        6,
+        12,
+        22
+      ],
+      "instances": 8
+    },
+    "Boxwood_0": {
+      "source_sha256": "aff13d22e0068773ce1338d990cfa402db65c7898ab29442bcc3a7ac787a3a72",
+      "sha256": "e35796a1a1ca13c63a4d704ea89b1120be2c23f0f6286b3cd87c58e5b67e930a",
+      "vertices": 80002,
+      "source_centers": "09fd0ebd559ab93e3c71acbdac24f0bcae04de3e9ce928be2177a2bdf2e3c03e460aa1bdfbc0dbbc6a78e73ee72b03be48a07bbdf5a8c03e9225ddbdde93ca3cc26d253fcc4092bec163f4bdf756fb3e59e2b2bd98fc1a3d5ffe233fed1b89be8163f23ce847243f18ae62beb1b5633db362233f5c0182be034cd93c8e8e253f65cf89be",
+      "source_materials": [
+        "shadowLeaf",
+        "treeBark",
+        "banyan",
+        "hedge",
+        "fern",
+        "frond",
+        "pinkBud",
+        "figLight",
+        "crown",
+        "sage",
+        "parrot"
+      ],
+      "source_triangles": [
+        4068,
+        5744,
+        3692,
+        5064,
+        3656,
+        1432,
+        72,
+        1492,
+        1428,
+        1456,
+        1416
+      ],
+      "materials": [
+        "treeBark",
+        "Canopy"
+      ],
+      "triangles": [
+        29520,
+        14149,
+        7248,
+        3726
+      ],
+      "distances": [
+        0,
+        9,
+        15,
+        27
+      ],
+      "instances": 34
+    },
+    "Boxwood_1": {
+      "source_sha256": "97908117c4bb9ebfe646e9bc798ae7a4b69c1264aa7c796bebe1b99fb62cf496",
+      "sha256": "ea674811cbe88b4e56446525e3be2b1f44956b26ea53d1a0862a2042af740a95",
+      "vertices": 80002,
+      "source_centers": "002c31bd5b1cb53e85bde1bdc3206cbcf9c8e93e524132be9b8ea1bd3702bb3e5ac7fcbdc7c705bd381ff33ee6cb37be1a282ebdfd78b83edd91bfbd4b0db33cdda1213f8df73dbe83f82c3de289223ff7b026bed7ffdc3cfbd3243f1bd720beb2f2f13c142d243f00a136be8b28623c30b1243f06bc31beccb4133c56680b3f8a8d163e",
+      "source_materials": [
+        "shadowLeaf",
+        "treeBark",
+        "banyan",
+        "hedge",
+        "fern",
+        "crown",
+        "figLight",
+        "frond",
+        "sage",
+        "parrot",
+        "pinkBud"
+      ],
+      "source_triangles": [
+        3372,
+        5744,
+        2988,
+        4824,
+        3164,
+        1900,
+        2020,
+        1848,
+        1680,
+        1908,
+        72
+      ],
+      "materials": [
+        "treeBark",
+        "Canopy"
+      ],
+      "triangles": [
+        29520,
+        14217,
+        7216,
+        3829
+      ],
+      "distances": [
+        0,
+        9,
+        15,
+        27
+      ],
+      "instances": 33
+    },
+    "Boxwood_2": {
+      "source_sha256": "fba95248d5347e7d737b52ec3df627b4aad447979aef976986daa64181505956",
+      "sha256": "9dd890d051484be1c30b7aa00b922d7b74eaa635aab7cad6910a588a562117a2",
+      "vertices": 80002,
+      "source_centers": "3e242d3d15edb13e0b62d1bb8d4eea3cadcae33eb73419bd388bc93c0752bf3e545020bdca7c7e3bc38bee3efb11b6bd4c930f3d6cddbc3ec6ee90bc8283b93cbe80213fea3fa7bdbed1a53cbea3223fae28a8bc2dd47d3ced21213f65c731bd736c013d1112233f5bc51ebd14c5023d250d223fcd3decbc8407273eee13063febf3913c",
+      "source_materials": [
+        "shadowLeaf",
+        "treeBark",
+        "banyan",
+        "hedge",
+        "fern",
+        "frond",
+        "parrot",
+        "sage",
+        "crown",
+        "figLight",
+        "pinkBud"
+      ],
+      "source_triangles": [
+        3804,
+        5744,
+        3192,
+        4912,
+        3252,
+        1748,
+        1688,
+        1664,
+        1620,
+        1824,
+        72
+      ],
+      "materials": [
+        "treeBark",
+        "Canopy"
+      ],
+      "triangles": [
+        29520,
+        14189,
+        7226,
+        3797
+      ],
+      "distances": [
+        0,
+        9,
+        15,
+        27
+      ],
+      "instances": 40
+    },
+    "Royal_0": {
+      "source_sha256": "f92126757a2505b0d0e81b33f04faf9424eedc341e2b639e862b7cbccf3cb4bc",
+      "sha256": "cc69ef0ad94ef8c95bcd0f65e8b039413ec3a9d4ed3a66aba7fde537dacd6531",
+      "vertices": 94480,
+      "source_centers": "6621fe3d46dbbd4060de673ee92ddf3d106c8f4022a0173e811c8e3d85506040ef22103e8a1b48be47d05d41abe73d3f9533a93eb4a93b414e67ae3fbbe48c3e545245418d9e053fa8f5573d53b95041421988bfba6c1d3f99ee6f4119f3803f455887bc0b6550417611963f9085d93d56655e4174c7b93f",
+      "source_materials": [
+        "trunk",
+        "trunkPale",
+        "trunkDark",
+        "sage",
+        "dead",
+        "tip",
+        "frond",
+        "young",
+        "parrot",
+        "crown"
+      ],
+      "source_triangles": [
+        2416,
+        416,
+        864,
+        13790,
+        3868,
+        210,
+        3856,
+        2984,
+        7576,
+        3928
+      ],
+      "materials": [
+        "trunk",
+        "trunkPale",
+        "trunkDark",
+        "Canopy"
+      ],
+      "triangles": [
+        39908,
+        22758,
+        11687,
+        5670
+      ],
+      "distances": [
+        0,
+        10.5,
+        16,
+        26
+      ],
+      "instances": 11
+    },
+    "Royal_1": {
+      "source_sha256": "0d0753c44e3149f54809b778601611fe6862c6999f00d05478f0249bf27e12cf",
+      "sha256": "f39acfeaf8bd608bface9bc01641ccb7a998dc370a6037aa947c855157cd1c37",
+      "vertices": 94516,
+      "source_centers": "024604bf4a3dd740c2b8a93e7c3e03bfa3b3d0405dd5a03e768782be10865540024a253ed16fa5bf6a6e7b41b3b5253fed5acbbf6b655641801fb93e32f2aabf83c05f412090103f26a6dbbf3dd568418c1d7e3fa1d8cbbf820c814156e8ab3f0a17b4bfbc1767414f939dbf4829b6bfa55a79412884693f",
+      "source_materials": [
+        "trunk",
+        "trunkPale",
+        "trunkDark",
+        "sage",
+        "dead",
+        "tip",
+        "frond",
+        "young",
+        "parrot",
+        "crown"
+      ],
+      "source_triangles": [
+        2234,
+        364,
+        916,
+        12852,
+        3560,
+        336,
+        8528,
+        1144,
+        3352,
+        6600
+      ],
+      "materials": [
+        "trunk",
+        "trunkPale",
+        "trunkDark",
+        "Canopy"
+      ],
+      "triangles": [
+        39886,
+        22333,
+        11215,
+        5416
+      ],
+      "distances": [
+        0,
+        10.5,
+        16,
+        26
+      ],
+      "instances": 17
+    },
+    "Royal_2": {
+      "source_sha256": "cabfc591baef368d3d950ca51778d4794f849f41152dc2432660d80ef6e8b9c9",
+      "sha256": "749d6c54d9b2beec8d2db5158023187ae3f96b839dcf0cb2363acce9759fab73",
+      "vertices": 96876,
+      "source_centers": "53c6b2bea977a040b7f270be55c230be915c1f408feef1bd2d9fb6beb3f8a24090a77abe483568bf905a3c41ffba93bf9a157cbf3eb62041782d84bfb12731bf48822a4113a163bf8d9805bf3c7a3d418496ccbee78feebe1f193341f6c7223ff45200bfaa4d58418e8580bfb4bd5fbff6cc3541b81531bf",
+      "source_materials": [
+        "trunk",
+        "trunkDark",
+        "trunkPale",
+        "sage",
+        "dead",
+        "tip",
+        "crown",
+        "frond",
+        "young",
+        "parrot"
+      ],
+      "source_triangles": [
+        2364,
+        890,
+        390,
+        12316,
+        3596,
+        420,
+        7512,
+        1448,
+        4408,
+        7512
+      ],
+      "materials": [
+        "trunk",
+        "trunkDark",
+        "trunkPale",
+        "Canopy"
+      ],
+      "triangles": [
+        40856,
+        23521,
+        12249,
+        5982
+      ],
+      "distances": [
+        0,
+        10.5,
+        16,
+        26
+      ],
+      "instances": 10
+    },
+    "Royal_3": {
+      "source_sha256": "98bdc17618b691b002e80fe8cbe7819f900785e19337f0ee862a7f79030ff5b2",
+      "sha256": "43e33821f7d24817fdf4813a1461752e1950aaa78ebf94b8a2417e3c6a97a33b",
+      "vertices": 95568,
+      "source_centers": "4b5961bd3e82cc40ca34e8bdf8978bbc6a12c43fb60eaebc088774bdeb07ce40c560dfbd0cf9693e9f657341a0f0bc3d6cb6ab3ee3004e4196b4893e24e98fbcb08157412494c5be41b766be6019614108e89abf3088b6beeb418241174091bfcdd6d73e72c77141ababa63c74ec563e33a869412591053f",
+      "source_materials": [
+        "trunk",
+        "trunkDark",
+        "trunkPale",
+        "sage",
+        "dead",
+        "tip",
+        "frond",
+        "young",
+        "crown",
+        "parrot"
+      ],
+      "source_triangles": [
+        2390,
+        656,
+        494,
+        10882,
+        3686,
+        252,
+        12424,
+        1984,
+        5000,
+        2544
+      ],
+      "materials": [
+        "trunk",
+        "trunkDark",
+        "trunkPale",
+        "Canopy"
+      ],
+      "triangles": [
+        40312,
+        22744,
+        11491,
+        5592
+      ],
+      "distances": [
+        0,
+        10.5,
+        16,
+        26
+      ],
+      "instances": 10
+    },
+    "WallAir": {
+      "source_sha256": "0278ec11da58e31b86ec17575a1d714e0690375ac37ea20cc42b9c41c9b27ae5",
+      "sha256": "284611c7e5f84558042ad93ec227a661e69d4f2df424b83c65e3a3dfb2d2b449",
+      "vertices": 3928,
+      "source_centers": "6666663ee17a943e0b23853c6666e63e106c9b3e081fb7bdd7a3f03e9a99993ed9cef7bdecc0e93e4011903e66533a3ee7fbe93e1e85eb3e52b89e3ef27f693e76b0d7bd806abc390a38db3d1e42b3bdf1d0023f",
+      "source_materials": [
+        "cement",
+        "iron",
+        "aluminum",
+        "alloy",
+        "signBlue",
+        "steel",
+        "rubber"
+      ],
+      "source_triangles": [
+        188,
+        108,
+        1440,
+        160,
+        12,
+        64,
+        44
+      ],
+      "materials": [
+        "cement",
+        "iron",
+        "aluminum",
+        "alloy",
+        "signBlue",
+        "steel",
+        "rubber"
+      ],
+      "triangles": [
+        2016,
+        640,
+        420,
+        94
+      ],
+      "distances": [
+        0,
+        42,
+        73,
+        120
+      ],
+      "instances": 483
+    }
+  },
+  "palette": [
+    "banyan",
+    "crown",
+    "dead",
+    "fern",
+    "figLight",
+    "frond",
+    "hedge",
+    "parrot",
+    "pinkBud",
+    "sage",
+    "shadowLeaf",
+    "tip",
+    "young"
+  ],
+  "slots_saved": 6542,
+  "bindings": 708
+}

@@ -23,7 +23,13 @@ def verify():
     loose=dict(re.findall(r'\["uuid://([\w-]*)"\]="([^"]+)"',(scripts/'LuaScripts/LocalBindings.lua').read_text('utf8')))
     fleet=read(base/'production/coachwork.json')
     assert len(fleet['cars'])==7 and len(fleet['geometry'])==4
-    assert len(loose)==fleet['bindings']==706
+    foliage=read(base/'production/canopy.json')
+    plants=foliage['models']
+    assert len(plants)==12 and foliage['slots_saved']==6542
+    streets=read(base/'production/street_materials.json')
+    batches=streets['models']
+    assert len(batches)==22 and streets['slots_saved']==6446
+    assert len(loose)==fleet['bindings']==foliage['bindings']==streets['bindings']==708
     car_parts={part['stem']:part for car in fleet['geometry'].values() for part in car}
     assert len(car_parts)==8
     by_bay={car['bay']:car for car in fleet['cars']}
@@ -49,15 +55,27 @@ def verify():
             f.seek(indices*index_size,1)
             slots=struct.unpack('<I',f.read(4))[0]
             counts=[]
-            lod_counts=[0,0,0]
+            plant=plants.get(p.stem)
+            packed=batches.get(p.stem)
+            layout=packed or plant
+            if layout:
+                assert sha(p)==layout['sha256'],p
+                assert slots==len(layout['materials'])
+            if plant and packed:
+                assert packed['source_sha256']==plant['sha256']
+            lod_counts=[0]*(4 if plant else 3)
             for slot in range(slots):
                 bones,levels=struct.unpack('<II',f.read(8));assert not bones and levels
                 if p.stem in car_parts:assert levels==3,(p,levels)
+                if plant:assert levels==4,(p,levels)
                 for lod in range(levels):
                     d,primitive,vb,ib,start,ct=struct.unpack('<f5I',f.read(24))
                     assert not any([primitive,vb,ib]) and start+ct<=indices and ct%3==0
                     if p.stem in car_parts:
                         assert ct>0 and d==(0.,9.5,24.)[lod],(p,lod,d)
+                        lod_counts[lod]+=ct//3
+                    if plant:
+                        assert ct>0 and d==plant['distances'][lod],(p,slot,lod,d)
                         lod_counts[lod]+=ct//3
                     if lod==0:counts.append(ct//3)
                     if slot==tyre_slot and lod==0:
@@ -73,6 +91,8 @@ def verify():
                         f.seek(resume)
                         assert len(contact)==4 and all(-.003<=v<=-.001 for v in contact.values()),(p,contact)
                         wheels[p.stem]=len(contact)
+            if plant:
+                assert lod_counts==plant['triangles'] and lod_counts[0]==sum(plant['source_triangles'])
             if p.stem in car_parts:
                 assert lod_counts==car_parts[p.stem]['triangles'],(p,lod_counts)
                 assert slots==len(car_parts[p.stem]['materials'])
@@ -90,7 +110,10 @@ def verify():
             tex=assets/ref.get('texture')
             assert tex.is_file() and tex.with_suffix('.xml').is_file(),p
     tex_count=len(list((assets/'Textures').rglob('*.png')))
-    assert tex_count==128 and len(mats)==431 and len(shaders)==19
+    assert tex_count==122 and len(mats)==437 and len(shaders)==27
+    for alias,canonical in streets['aliases'].items():
+        assert not (assets/'Textures/Sunward'/(alias+'.png')).exists()
+        assert (assets/'Textures/Sunward'/(canonical+'.png')).is_file()
     assert len(list((assets/'Materials/Coachwork').glob('*.xml')))==fleet['materials']
     path=assets/'Scenes/Sunward.xml'
     root=ET.parse(path).getroot()
@@ -103,7 +126,6 @@ def verify():
     assert kind=='ColorLUT' and path_lut=='Textures/Sunward/SeaGlass.cube'
     lut=assets/path_lut
     assert lut.is_file() and read(lut.with_suffix('.cube.meta'))['uuid'] in uuids
-    assert (scripts/'LuaScripts/Reflection.lua').is_file()
     assert ET.parse(assets/'Materials/Sunward/plateGlass.xml').find('surfaceshader').get('name')=='Shaders/BLGL/SW_Window.shader'
     glass_owners=set()
     player_fov=float(fields(root.find(".//component[@type='Camera']"))['FOV'])
@@ -111,6 +133,8 @@ def verify():
     assert comps['Light']==155 and comps['StaticModel']==4204
     assert comps['RigidBody']==comps['CollisionShape']==1081
     seen=set();num=instances=0
+    placed=collections.Counter()
+    bundled=collections.Counter()
     for node in root.iter('node'):
         comp=node.find("component[@type='StaticModel']")
         if comp is None:continue
@@ -122,6 +146,13 @@ def verify():
         seen.add(index)
         materials=[uuids[k.removeprefix('uuid://')].stem for k in cc['Material'].split(';')[1:]]
         assert len(materials)==model_info[name][0],name
+        if name in batches:
+            assert materials==batches[name]['materials'],(name,materials)
+            bundled[name]+=1
+        if name in plants:
+            source_mats=batches[name]['source_materials'] if name in batches else materials
+            assert source_mats==plants[name]['materials'],name
+            placed[name]+=1
         number=index+1
         if 1451<=number<=1464:
             half=(number-1451)%2
@@ -146,13 +177,18 @@ def verify():
         if shape is not None:
             assert fields(shape)['Model']==cc['Model'] and fields(shape)['Shape Type']=='TriangleMesh'
     assert glass_owners=={k+'_Crystal' for k in FRONTS}
-    assert len(seen)==4204 and num==31585 and instances==46595068
+    assert placed=={k:rec['instances'] for k,rec in plants.items()}
+    assert bundled=={k:rec['instances'] for k,rec in batches.items()}
+    saved=foliage['slots_saved']+streets['slots_saved']
+    assert len(seen)==4204 and num==31585-saved and instances==46595068
     assert set(loose)==set(re.findall(r'uuid://([\w-]+)',path.read_text(encoding='utf8')))
     result=dict(project=key['name'],scene_sha256=sha(path),verified_native_ids=len(uuids),scene_bindings=len(loose),
                 models=len(model_info),model_triangles=sum(v[1] for v in model_info.values()),instance_triangles=instances,
                 placements=len(seen),material_slots=num,materials=len(mats),shaders=len(shaders),maps=tex_count,
+                optimized_meshes=len(placed),optimized_instances=sum(placed.values()),
+                batched_meshes=len(bundled),batched_instances=sum(bundled.values()),slot_reduction=saved,
                 editor_start_fov_y=player_fov,tonemap_lut=path_lut,tonemap_sha256=sha(lut),
-                reflected_frontages=sorted(glass_owners),
+                glazed_frontages=sorted(glass_owners),
                 parked_cars=len(by_bay),grounded_unique_wheels=sum(wheels.values()),
                 static_colliders=comps['CollisionShape'],lights=comps['Light'])
     return result

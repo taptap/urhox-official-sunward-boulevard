@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_StreetGarden.shader" />
+  <surfacetexture name="diffuse_tex" texture="Textures/Sunward/blade_D.png" type="Texture2D" />
+  <surfacetexture name="relief_tex" texture="Textures/Sunward/blade_N.png" type="Texture2D" />
+  <surfacetexture name="mask_tex" texture="Textures/Sunward/blade_M.png" type="Texture2D" />
+  <parameter name="tiling" value="1" />
+  <parameter name="sw_crown" value="0.086500462 0.152926152 0.0343398068 0.73" />
+  <parameter name="sw_fern" value="0.0644603635 0.120968116 0.0410545812 0.69" />
+  <parameter name="sw_frond" value="0.05612849 0.086500462 0.0262412219 0.73" />
+  <parameter name="sw_lily" value="0.838799012 0.783537792 0.514917665 0.69" />
+  <parameter name="sw_moss" value="0.0595112382 0.132868322 0.0382043716 0.69" />
+  <parameter name="sw_newLeaf" value="0.1682694 0.28314874 0.0612460542 0.69" />
+  <parameter name="sw_parrot" value="0.216575364 0.36386157 0.0622731257 0.69" />
+  <parameter name="sw_rush" value="0.181164244 0.205078736 0.0684781698 0.73" />
+  <parameter name="sw_sage" value="0.12743768 0.212230757 0.0544802764 0.73" />
+  <parameter name="sw_shadowLeaf" value="0.0539607695 0.0998310684 0.020026976 0.69" />
+  <parameter name="sw_young" value="0.177888416 0.266355605 0.0578054302 0.73" />
+</material>

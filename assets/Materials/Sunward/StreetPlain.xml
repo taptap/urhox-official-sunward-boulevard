@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_StreetPlain.shader" />
+  <parameter name="sw_coolGlass" value="0.0578054302 0.0975873471 0.130136477 0.18" />
+  <parameter name="sw_glassBlack" value="0.00699541019 0.013702083 0.0168073758 0.13" />
+  <parameter name="sw_patina" value="0.0648032667 0.177888416 0.14995979 0.61" />
+  <parameter name="sw_tower" value="0.67954247 0.693871761 0.672443157 0.57" />
+  <parameter name="sw_warmGlass" value="0.0802198203 0.0630100177 0.0466650863 0.22" />
+  <parameter name="sw_window" value="0.0368894504 0.0595112382 0.0802198203 0.19" />
+</material>

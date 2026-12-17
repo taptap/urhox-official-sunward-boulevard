@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<material>
+  <surfaceshader name="Shaders/BLGL/SW_Canopy.shader" />
+  <surfacetexture name="diffuse_tex" texture="Textures/Sunward/blade_D.png" type="Texture2D" />
+  <surfacetexture name="relief_tex" texture="Textures/Sunward/blade_N.png" type="Texture2D" />
+  <surfacetexture name="mask_tex" texture="Textures/Sunward/blade_M.png" type="Texture2D" />
+  <parameter name="leaf_banyan" value="0.0318960331 0.0666259386 0.0202885631 0.73" />
+  <parameter name="leaf_crown" value="0.086500462 0.152926152 0.0343398068 0.73" />
+  <parameter name="leaf_dead" value="0.541896004 0.289958118 0.0760640907 0.69" />
+  <parameter name="leaf_fern" value="0.0644603635 0.120968116 0.0410545812 0.69" />
+  <parameter name="leaf_figLight" value="0.0953074666 0.1682694 0.0368894504 0.73" />
+  <parameter name="leaf_frond" value="0.05612849 0.086500462 0.0262412219 0.73" />
+  <parameter name="leaf_hedge" value="0.05612849 0.107023103 0.0284260395 0.73" />
+  <parameter name="leaf_parrot" value="0.216575364 0.36386157 0.0622731257 0.69" />
+  <parameter name="leaf_pinkBud" value="1.13101097 0.140995753 0.259106161 0.69" />
+  <parameter name="leaf_sage" value="0.12743768 0.212230757 0.0544802764 0.73" />
+  <parameter name="leaf_shadowLeaf" value="0.0539607695 0.0998310684 0.020026976 0.69" />
+  <parameter name="leaf_tip" value="0.716641193 0.681152665 0.0998310684 0.69" />
+  <parameter name="leaf_young" value="0.177888416 0.266355605 0.0578054302 0.73" />
+</material>

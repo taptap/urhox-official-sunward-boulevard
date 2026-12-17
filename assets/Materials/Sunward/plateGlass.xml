@@ -5,6 +5,4 @@
   <parameter name="rough_gain" value="0.048" />
   <parameter name="metal_gain" value="0.123" />
   <parameter name="dielectric" value="0.26" />
-  <parameter name="mirror_strength" value="0" />
-  <parameter name="reflection_gain" value="0.083" />
 </material>

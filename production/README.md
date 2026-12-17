@@ -15,13 +15,21 @@ python -B production/runtime.py preview -demo --size 1280 720 --frames 68
 
 第一条命令显示实际选择的 Runtime 路径。静态检查核对项目标识、模型、材质、资源引用及碰撞网格。实机检查覆盖 75 组碰撞、镜头轨道、移动和轻量档切换，成功时输出 `SUNWARD AUDIT PASS`。最后一条命令从电影开场截取 `.cache/preview.png`，去掉 `-demo` 可检查自由漫游起点。
 
-[关卡](../assets/Scenes/Sunward.xml) 内保存灯光、雾、天空、景深和 [Sea Glass 调色表](../assets/Textures/Sunward/SeaGlass.cube) 的引用。[Stage.lua](../scripts/LuaScripts/Stage.lua) 创建主视口，[Reflection.lua](../scripts/LuaScripts/Reflection.lua) 根据相机位置更新可见橱窗的反射。相邻橱窗共用最近立面的视点。改动店面位置或朝向后，请复核反射面和同支点模型的视图遮罩。
+[关卡](../assets/Scenes/Sunward.xml) 内保存灯光、雾、天空、景深和 [Sea Glass 调色表](../assets/Textures/Sunward/SeaGlass.cube) 的引用。[Stage.lua](../scripts/LuaScripts/Stage.lua) 创建主视口并在相机移动后更新街面可见性。三处橱窗使用 [SW_Window.shader](../assets/Shaders/BLGL/SW_Window.shader)，保留透明度、玻璃高光和遮阳篷下的色调。
 
 [sea_light.py](sea_light.py) 负责产生 32³ 调色表并写入场景灯光参数。安装 NumPy 后运行 `python -B production/sea_light.py` 可重新生成。工具会检查 [lighting.json](lighting.json) 或本机最近一次生成时记录的哈希，发现后续手工修改时停止，避免覆盖编辑器中的调整。
 
 ## 街车与环境采集
 
 [车辆制作说明](coachwork.md)列出七处车位、四种车型和本地复拍方式。[车辆清单](coachwork.json)记录原位编号、朝向和三档网格。车身和玻璃按场景内的静态资源加载。七张环境图来自实景六面采集，正常游戏不重复拍摄。车身与座舱采用近景几何，碰撞使用各自的低细节网格。
+
+## 街面遮挡和完整画质对照
+
+[街面可见性](efficiency.md) 随关卡自动启用。修改店面墙体、静态模型或太阳方向后，请用 `python -B production/visibility.py` 检查遮挡表。核对变化后加 `--write` 重新生成。此工具使用 NumPy。关卡 XML 的校验值不匹配时自动恢复原始绘制。
+
+`python -B production/compare_visibility.py` 以完整画质在 1080p 对比优化开关，结果和逐帧 CSV 随日志写入 `.cache/logs/`。传入 `--csv 文件路径` 可在不启动引擎的情况下复算。原有 `performance.py` 继续用于比较 F9 两档。
+
+[街道材质工具](street_materials.py) 维护建筑、设备与植物材质分组、贴图复用及常量采样。运行 `python -B production/street_materials.py` 可验证合批可逆性，需要 NumPy 和 Pillow。详见[生成与维护说明](efficiency.md)。
 
 ## 重新录制
 
