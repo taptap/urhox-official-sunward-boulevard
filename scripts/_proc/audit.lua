@@ -40,6 +40,11 @@ end
 local function audit()
     local stage=require("LuaScripts.Stage").open()
     local world=stage.scene
+    assert(stage.sun:GetTemporalShadows() and renderer:GetTemporalShadows(),"directional temporal shadows")
+    assert(renderer:GetTemporalShadowStaticCache(),"static depth cache request")
+    local periods=stage.sun:GetTemporalShadowIntervals()
+    assert(periods.x==1 and periods.y==1 and periods.z==2 and periods.w==4,"sun update intervals")
+    print("SUNWARD temporal sun 1/1/2/4, static depth requested, budget "..renderer:GetTemporalShadowMaxBytes())
     assert(stage.zone.tonemapMode==TONEMAP_MODE_LUT and stage.zone.tonemapLUT,"missing colour grade")
     assert(stage.zone.tonemapLUT.size==32,"colour grade")
     assert(#world:GetChildrenWithComponent("Camera",true)==1,"expected one scene camera")
